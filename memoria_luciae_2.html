@@ -1,0 +1,1000 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memoria Lūciae — II · Epistula (cum clauses)</title>
+<style>
+*{box-sizing:border-box;}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f5f0e8;color:#2c1a0e;line-height:1.6;}
+#topbar{position:sticky;top:0;z-index:20;background:#2c1a0e;color:#f5f0e8;display:flex;align-items:center;gap:12px;padding:9px 18px;flex-wrap:wrap;}
+#topbar h1{font-size:1rem;margin:0;letter-spacing:.02em;cursor:pointer;}
+.badge{background:#5d4429;border-radius:20px;padding:3px 12px;font-size:.72rem;}
+.spacer{flex:1;}
+.tb-btn{background:none;border:1px solid #8a6f52;color:#f5f0e8;border-radius:6px;padding:5px 11px;font-size:.75rem;cursor:pointer;font-family:inherit;}
+.tb-btn:hover{background:#4a2d15;}
+.tb-btn.on{background:#c9920a;border-color:#c9920a;color:#2c1a0e;}
+#score{font-size:.76rem;color:#e0cdb0;}
+#progwrap{height:4px;background:#4a2d15;width:100%;}
+#prog{height:100%;background:#c9920a;width:0;transition:width .3s;}
+.series{display:flex;gap:4px;align-items:center;font-size:.72rem;}
+.series a{color:#e0cdb0;text-decoration:none;border:1px solid #5d4429;border-radius:5px;padding:2px 8px;}
+.series a:hover{background:#4a2d15;}
+.series a.cur{background:#f5f0e8;color:#2c1a0e;border-color:#f5f0e8;font-weight:700;}
+.series .lbl{color:#a58a63;margin-right:2px;}
+
+#page{max-width:1180px;margin:0 auto;padding:22px 20px 70px;}
+.layout{display:grid;grid-template-columns:225px 1fr;gap:26px;align-items:start;}
+@media(max-width:860px){.layout{grid-template-columns:1fr;}.vocab-col{order:2;}}
+
+.vocab-bar{background:#f0e8d8;border:1px solid #c8a97e;border-radius:9px;padding:13px;position:sticky;top:64px;}
+.vocab-bar h4{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:#7a5c3a;margin:0 0 9px;}
+.vb-row{margin-bottom:7px;font-size:.79rem;line-height:1.35;}
+.vb-lat{font-weight:700;font-style:italic;}
+.vb-def{color:#6b5236;font-size:.75rem;}
+.vt-n{background:#c9920a;color:#fff;border-radius:3px;padding:0 5px;font-size:.6rem;margin-left:4px;vertical-align:1px;}
+.vb-note{font-size:.67rem;color:#9a7b55;font-style:italic;margin-top:9px;border-top:1px solid #d9c4a3;padding-top:7px;}
+
+.card{background:#fffdf7;border:1px solid #c8a97e;border-radius:11px;padding:20px 24px;margin-bottom:18px;}
+.scene-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.11em;color:#7a5c3a;margin-bottom:12px;font-weight:700;}
+p.latin{font-size:1.09rem;line-height:1.95;margin:0 0 14px;}
+.sp{color:#6a4a8a;font-style:italic;}
+.pt{border-bottom:2px dotted #c9920a;}
+.letter{background:#fbf6ea;border:1px dashed #b89a6e;border-radius:8px;padding:10px 16px;margin:0 0 14px;}
+.letter p.latin{margin:0;}
+.glosses{background:#f6efe2;border-left:3px solid #c8a97e;padding:9px 13px;font-size:.81rem;margin-bottom:8px;border-radius:0 6px 6px 0;}
+
+.memoria{background:#efe9f4;border:1px solid #b4a2c8;border-left:5px solid #6a4a8a;border-radius:0 9px 9px 0;padding:15px 20px;margin:20px 0;}
+.memoria h4{margin:0 0 8px;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:#6a4a8a;}
+.memoria p{margin:0;font-size:1.06rem;line-height:1.9;font-style:italic;color:#3b2a52;}
+.mem-eng{font-size:.79rem;color:#6a5a80;margin-top:9px!important;font-style:normal!important;}
+.mem-prev{font-size:.8rem;color:#6a5a80;border-bottom:1px solid #d5c9e2;padding-bottom:8px;margin-bottom:10px!important;}
+
+.qblock{margin-top:6px;}
+.qb-h{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:#7a5c3a;font-weight:700;margin:20px 0 10px;border-top:1px solid #e0cdb0;padding-top:13px;}
+.q{background:#fff;border:1px solid #d9c4a3;border-radius:9px;padding:13px 16px;margin-bottom:11px;}
+.q.done{border-color:#7fa06a;background:#fbfdf9;}
+.q.miss{border-color:#c98a8a;}
+.q-num{font-size:.67rem;font-weight:700;color:#a58a63;text-transform:uppercase;letter-spacing:.07em;}
+.q-text{font-size:.93rem;margin:5px 0 10px;}
+.q-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+input.ans{flex:1;min-width:170px;padding:8px 11px;border:1.5px solid #c8a97e;border-radius:6px;font-family:inherit;font-size:.95rem;font-style:italic;background:#fffdf7;}
+textarea.ans{width:100%;padding:9px 11px;border:1.5px solid #c8a97e;border-radius:6px;font-family:inherit;font-size:.9rem;resize:vertical;background:#fffdf7;}
+.btn{background:#7a5c3a;color:#f5f0e8;border:none;border-radius:6px;padding:8px 15px;font-size:.79rem;cursor:pointer;font-family:inherit;}
+.btn:hover{background:#5d4429;}
+.btn.ghost{background:#fff;color:#7a5c3a;border:1.5px solid #c8a97e;}
+.btn.ghost:hover{background:#f0e8d8;}
+.btn:disabled{opacity:.5;cursor:default;}
+.opt{display:block;width:100%;text-align:left;background:#fffdf7;border:1.5px solid #c8a97e;border-radius:7px;padding:9px 13px;margin-bottom:6px;font-family:inherit;font-size:.9rem;cursor:pointer;color:inherit;}
+.opt:hover:not(:disabled){background:#f0e0c0;}
+.opt.ok{background:#d9edcf;border-color:#5f8a48;}
+.opt.no{background:#f6d9d9;border-color:#b45c5c;}
+.chip{background:#fffdf7;border:1.5px solid #c8a97e;border-radius:6px;padding:6px 14px;font-family:inherit;font-size:.88rem;font-style:italic;cursor:pointer;color:inherit;}
+.chip:hover:not(:disabled){background:#f0e0c0;}
+.chip.ok{background:#d9edcf;border-color:#5f8a48;}
+.chip.no{background:#f6d9d9;border-color:#b45c5c;}
+.fb{font-size:.83rem;margin-top:9px;padding:9px 12px;border-radius:6px;display:none;line-height:1.55;}
+.fb.show{display:block;}
+.fb.good{background:#e9f4e3;color:#2d4a1e;}
+.fb.bad{background:#f9e7e7;color:#6d2020;}
+.fb.model{background:#f2edf7;color:#3b2a52;border-left:3px solid #6a4a8a;}
+.fb .mlabel{font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px;}
+.checklist{margin:9px 0 0;padding:0;list-style:none;}
+.checklist li{font-size:.82rem;margin-bottom:4px;}
+.checklist input{margin-right:7px;}
+.ev{margin-top:8px;font-style:italic;font-size:.88rem;color:#3b2a52;border-left:3px solid #b4a2c8;padding-left:10px;}
+.qb-h.lf{color:#6a4a8a;border-top-color:#b4a2c8;}
+.hintline{font-size:.78rem;color:#8a6f52;font-style:italic;margin-top:8px;display:none;}
+.hintline.show{display:block;}
+
+.navbar{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:22px;flex-wrap:wrap;}
+.secnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.secnav button{background:#fff;border:1.5px solid #c8a97e;color:#7a5c3a;border-radius:6px;padding:6px 12px;font-size:.76rem;cursor:pointer;font-family:inherit;}
+.secnav button.cur{background:#2c1a0e;color:#f5f0e8;border-color:#2c1a0e;}
+.secnav button.ok{border-color:#7fa06a;}
+.secnav .sep{color:#c8a97e;font-size:.8rem;}
+
+.home h2{font-size:1.9rem;margin:0 0 6px;text-align:center;}
+.home .sub{text-align:center;color:#7a5c3a;font-style:italic;margin-bottom:22px;}
+.home-card{background:#fffdf7;border:1px solid #c8a97e;border-radius:11px;padding:22px 24px;max-width:760px;margin:0 auto 18px;}
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:0 auto 18px;}
+@media(max-width:700px){.home-grid{grid-template-columns:1fr;}}
+.home-grid .home-card{margin:0;display:flex;flex-direction:column;}
+.hc-icon{font-size:1.6rem;}
+.home-grid h3{margin:6px 0 2px;font-size:1.15rem;}
+.hc-latin{font-style:italic;color:#7a5c3a;font-size:.85rem;margin-bottom:8px;}
+.home-grid p{font-size:.86rem;line-height:1.6;flex:1;margin:0 0 14px;}
+.jump{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.78rem;color:#7a5c3a;margin-top:10px;}
+.jump button{background:#fff;border:1.5px solid #c8a97e;color:#7a5c3a;border-radius:6px;padding:4px 10px;font-size:.74rem;cursor:pointer;font-family:inherit;}
+.jump button:hover{background:#f0e8d8;}
+.how{font-size:.88rem;line-height:1.75;}
+.how b{color:#2c1a0e;}
+.ex-sent{background:#fff8e6;border-left:3px solid #c9920a;padding:10px 14px;margin:11px 0;border-radius:0 6px 6px 0;font-size:.95rem;}
+.ex-sent .eng{display:block;color:#6b5236;font-size:.8rem;font-style:normal;margin-top:5px;}
+table.vt{width:100%;border-collapse:collapse;margin:12px 0;font-size:.85rem;}
+table.vt th,table.vt td{border:1px solid #c8a97e;padding:6px 10px;text-align:left;vertical-align:top;}
+table.vt th{background:#f0e8d8;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;}
+.serieslist{list-style:none;padding:0;margin:8px 0 0;}
+.serieslist li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dotted #d9c4a3;font-size:.86rem;}
+.serieslist li:last-child{border-bottom:none;}
+.serieslist .n{font-weight:700;width:28px;color:#7a5c3a;}
+.serieslist a{color:#2c1a0e;font-weight:700;}
+.serieslist .g{color:#7a5c3a;font-size:.8rem;margin-left:auto;text-align:right;}
+.serieslist li.cur{background:#f6efe2;border-radius:6px;padding-left:6px;}
+.prev{font-size:.86rem;line-height:1.7;color:#4a3420;}
+.intro-dots{display:flex;gap:5px;justify-content:center;margin-bottom:12px;}
+.intro-dots span{width:9px;height:9px;border-radius:50%;background:#e0cdb0;}
+.intro-dots span.on{background:#7a5c3a;}
+
+/* practice */
+.pr-head{text-align:center;margin-bottom:12px;}
+.pr-head h2{margin:0 0 4px;font-size:1.6rem;}
+.pr-head p{margin:0;color:#7a5c3a;font-size:.88rem;}
+.pr-bar{max-width:860px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.cat-btn{border:2px solid;border-radius:6px;padding:4px 11px;font-size:.78rem;cursor:pointer;font-family:inherit;font-weight:700;background:#fff;}
+.cat-btn.off{opacity:.35;}
+.pr-wrap{max-width:860px;margin:0 auto;}
+.pcard{background:#fff;border:1.5px solid #c8a97e;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.pstrip{height:5px;}
+.pnum{padding:6px 14px 0;font-size:.68rem;font-weight:700;color:#a58a63;display:flex;justify-content:space-between;}
+.plabel{font-size:.68rem;font-weight:700;padding:1px 8px;border-radius:8px;}
+.ps{padding:10px 14px 8px;font-size:1.02rem;line-height:1.9;font-style:italic;border-bottom:1px solid #eee3cf;}
+.ps .tgt{background:#fff3d0;border-bottom:2.5px solid #c9920a;border-radius:2px;padding:0 2px;font-style:normal;font-weight:700;}
+.pq{padding:9px 14px 3px;font-size:.88rem;font-weight:700;}
+.pmc{padding:4px 14px 12px;display:flex;flex-direction:column;gap:5px;}
+.pmc .opt{margin:0;}
+.pcard .fb{margin:0 14px 12px;}
+.ref-tog{background:none;border:1.5px solid #c8a97e;border-radius:6px;padding:5px 12px;font-size:.8rem;cursor:pointer;font-family:inherit;color:#7a5c3a;}
+#ref-body{display:none;background:#fffdf7;border:1px solid #c8a97e;border-radius:10px;padding:12px 16px;margin:0 auto 14px;max-width:860px;}
+#ref-body.open{display:block;}
+
+#print-body{display:none;}
+@media print{
+  #topbar,#progwrap,#page{display:none!important;}
+  #print-body{display:block!important;font-family:Arial,sans-serif;font-size:9.5pt;color:#000;}
+  .pw-h{font-size:13pt;font-weight:bold;margin-bottom:3pt;}
+  .pw-sub{font-size:8.5pt;color:#333;margin-bottom:10pt;}
+  .pw-sec{font-size:10.5pt;font-weight:bold;margin:12pt 0 4pt;border-bottom:1pt solid #000;}
+  .pw-para{font-size:9.5pt;line-height:1.5;margin-bottom:5pt;text-align:justify;}
+  .pw-q{margin-bottom:7pt;page-break-inside:avoid;}
+  .pw-qt{font-size:9pt;font-weight:bold;}
+  .pw-mine{font-size:9pt;font-style:italic;border-bottom:.5pt solid #999;padding:2pt 0;}
+  .pw-model{font-size:8.5pt;color:#333;padding-left:10pt;border-left:2pt solid #999;margin-top:2pt;}
+  .pw-qh{font-size:8.5pt;font-weight:bold;text-transform:uppercase;letter-spacing:.06em;margin:8pt 0 3pt;}
+  .pw-mem{border:1.5pt solid #000;padding:7pt;margin:8pt 0;font-style:italic;}
+}
+</style></head><body>
+
+<div id="topbar">
+  <h1 onclick="renderHome()" title="Home">Memoria Lūciae · II</h1>
+  <span class="badge">cum + imperfect & pluperfect subjunctive</span>
+  <span class="series" id="series"></span>
+  <span class="spacer"></span>
+  <span id="score"></span>
+  <button class="tb-btn" id="tb-home" onclick="renderHome()">⌂ Home</button>
+  <button class="tb-btn" id="tb-story" onclick="renderSection(S.sec||0)">📖 Story</button>
+  <button class="tb-btn" id="tb-prac" onclick="renderPractice()">🎯 Practice</button>
+  <button class="tb-btn" onclick="doPrint()">🖨 Print my work</button>
+</div>
+<div id="progwrap"><div id="prog"></div></div>
+
+<div id="page"></div>
+<div id="print-body"></div>
+
+<script>
+/* ═══ helpers ═══ */
+const $ = id => document.getElementById(id);
+const pg = () => $('page');
+const pt = t => `<span class="pt">${t}</span>`;          /* target-grammar highlight */
+const sp = t => `<span class="sp">${t}</span>`;          /* speech */
+const tg = t => `<span class="tgt">${t}</span>`;         /* practice target */
+const norm = s => s.toLowerCase().trim()
+  .replace(/[āăá]/g,'a').replace(/[ēĕé]/g,'e').replace(/[īĭí]/g,'i')
+  .replace(/[ōŏó]/g,'o').replace(/[ūŭú]/g,'u').replace(/[^a-z ]/g,'').replace(/\s+/g,' ');
+const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+/* ═══ the whole series — one line ═══ */
+const SERIES = [
+  {r:'I',   file:'memoria_luciae_1_participles.html', t:'In Portū',     g:'Participles — PAP, PPP, FAP'},
+  {r:'II',  file:'memoria_luciae_2_cum.html',         t:'Epistula',     g:'cum clauses — imperfect & pluperfect subjunctive'},
+  {r:'III', file:'memoria_luciae_3_ablabs.html',      t:'Manus',        g:'Ablative absolute — PAP, PPP, FAP'},
+  {r:'IV',  file:'memoria_luciae_4_indirect.html',    t:'Nēmō Crēdit',  g:'Indirect statement — every infinitive'},
+  {r:'V',   file:'memoria_luciae_5_subjunctive.html', t:'Vērum',        g:'The subjunctive — main and dependent clauses'},
+];
+
+/* ═══ episode content ═══ */
+// TITLE: Memoria Lūciae — II · Epistula (cum clauses)
+// ROMAN: II
+// BADGE: cum + imperfect & pluperfect subjunctive
+// FILE: memoria_luciae_2_cum.html
+const META = {
+  roman:'II', title:'Epistula', sub:'cum clauses — imperfect and pluperfect subjunctive',
+  vtag:'CUM', vtagNote:'today’s grammar: cum + the subjunctive',
+  lfLabel:'Language focus — cum clauses',
+  blurb:`A sailor finds Lucia at the harbour with a letter from Italy. Metella has news from Grumio —
+    a Pompeian survivor, a girl in his care, and a name Lucia has not heard since she was a child.
+    Three short parts. The new grammar is <b>cum + the subjunctive</b>: <em>when</em> something was happening, or <em>when</em> it had happened.`,
+  previously:`Lucia lives in Tarraco, in Spain, with Claudia, a widow who took her in after Pompeii.
+    At the harbour a sailor dropped a jar, and a memory came back in pieces:
+    <em>vir pōculum tenēns — sed male tenēns. manus frācta. puella rīdēns. iānua clausa.</em>
+    She told Claudia <em>nihil</em>. <a href="memoria_luciae_1_participles.html">Read Episode I</a>`,
+  practiceTitle:'Cum Exercē',
+  practiceBlurb:'Three drills on cum clauses: imperfect or pluperfect subjunctive, which cum (when, since, or with), and the best translation.',
+  endSub:'A name, a cup, a shaking hand — and a ship to catch.',
+  endHtml:`<p>Cum clauses to carry forward —
+      <b>imperfect</b> (while it was happening): <em>spectāret, faceret, cēnāret, nārrāret, essem, tenēret, rīdērent, amāret</em> ·
+      <b>pluperfect</b> (after it had happened): <em>cognōvisset, audīvisset, discessisset, intrāvisset, cucurrisset,
+      advēnisset, audīvissem, cecidisset, lēgisset, vīdisset</em>.</p>
+      <p>The fragments have started to become sentences. The cup did not just shake — it <em>fell</em>, a girl laughed,
+      and one man did not. In Episode III, Lucia crosses the sea and sees him for herself.</p>`,
+  printSub:'cum + imperfect and pluperfect subjunctive · vocabulary from Stages 1–22',
+};
+
+const INTRO = [
+{ title:'cum + the subjunctive', html:`
+  <p>You already know <em>cum</em> as a preposition: <em>cum Claudiā</em>, with Claudia. In this episode
+  <em>cum</em> starts a whole clause, and the verb at the end of that clause is <b>subjunctive</b>.</p>
+  <div class="ex-sent"><em><b>cum</b> Lūcia nāvēs <b>spectāret</b>, nauta vēnit.</em>
+    <span class="eng"><b>When</b> Lucia <b>was watching</b> the ships, a sailor came.</span></div>
+  <p>The cum clause is the <b>background</b>. The main clause is the event. Find the main verb first
+  (<em>vēnit</em>), then read the cum clause as the scenery behind it.</p>
+  <p>The cum clause ends at its verb — usually the first subjunctive you reach. Put a bracket around
+  <em>cum … spectāret</em> in your head, and everything outside the bracket is the main sentence.</p>`},
+{ title:'Two tenses, two timings', html:`
+  <table class="vt"><tr><th>Tense</th><th>How to spot it</th><th>Timing</th><th>Translate</th></tr>
+    <tr><td><b>Imperfect subjunctive</b></td><td>the infinitive + ending<br><em>spectāre → spectāret<br>esse → esset · essem</em></td>
+      <td>at the same time as the main verb</td><td>when / while … was …-ing</td></tr>
+    <tr><td><b>Pluperfect subjunctive</b></td><td>perfect stem + <b>-isse-</b> + ending<br><em>discess- → discessisset<br>audīv- → audīvissem</em></td>
+      <td>before the main verb</td><td>when / after … had …-ed</td></tr></table>
+  <div class="ex-sent"><em>cum nāvēs <b>spectāret</b>, nauta vēnit.</em>
+    <span class="eng">She was in the middle of watching when he arrived. Same time.</span></div>
+  <div class="ex-sent"><em>cum nauta <b>discessisset</b>, Lūcia domum cucurrit.</em>
+    <span class="eng">The sailor left first. Then she ran. One event finished before the next began.</span></div>
+  <p><b>Decoys.</b> <em>-bat</em> is imperfect <b>indicative</b> (<em>sedēbat</em>), and <em>-erat</em> is pluperfect
+  <b>indicative</b> (<em>spectāverat</em>). Neither is subjunctive. The subjunctive has <em>-re-</em> or <em>-isse-</em> right before the ending.</p>`},
+{ title:'Three kinds of cum', html:`
+  <table class="vt"><tr><th>cum + …</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td>a noun in the <b>ablative</b></td><td>with</td><td><em>cum Claudiā ambulāvit</em> — she walked with Claudia</td></tr>
+    <tr><td>a clause + <b>subjunctive</b></td><td>when</td><td><em>cum nauta discessisset</em> — when the sailor had left</td></tr>
+    <tr><td>a clause + <b>subjunctive</b></td><td>since, because</td><td><em>cum Lūciam amāret</em> — since she loved Lucia</td></tr></table>
+  <p>Ask first: is there a <b>verb</b> coming? If <em>cum</em> is followed by one ablative noun, it means <em>with</em>.
+  If a clause follows and ends in a subjunctive, it is <em>when</em> — or <em>since</em>, if the clause gives a
+  reason rather than a moment. Try <em>when</em> first; switch to <em>since</em> if it sounds odd.</p>
+  <p>Watch for <em>-cum</em> glued to a pronoun: <em>tēcum</em> = with you, <em>sēcum</em> = with him/her.</p>`},
+{ title:'How this reader works', html:`
+  <p>Three parts, two paragraphs each. <b>Comprehension</b> questions come under every paragraph — write in English,
+  then check. <b>Language focus</b> follows each part and is marked as soon as you answer.</p>
+  <p>In Part II, Lucia hears the letter read aloud. The letter is in a dashed box. The <b>Memoria</b> box at the end
+  of that part shows the fragments from Episode I first — then what they turn into.</p>
+  <p>Jump between parts with the numbered buttons at the bottom of every page. <b>🎯 Practice</b> in the top bar
+  has extra drills, and <b>Print my work</b> gives you a worksheet with your answers and the key.</p>`},
+];
+
+const VB = [
+  ['Tarracō, Tarracōne','Tarraco, in Spain',0,'Tarrac'],
+  ['portus, -ūs','harbour',0,'portū'],
+  ['paucīs post diēbus *','a few days later',0,'paucīs post'],
+  ['nauta, -ae','sailor',0,'naut'],
+  ['senex','old (man)',0,'senex'],
+  ['epistula, -ae','letter',0,'epistul'],
+  ['trādō, trādere, trādidī','hand over',0,'trādid'],
+  ['Ītalia, -ae','Italy',0,'Ītali'],
+  ['cognōscō, -ere, cognōvī','get to know; recognize',0,'cognōv|cognōsc'],
+  ['aperiō, -īre, aperuī','open',0,'aperu'],
+  ['ātrium, -ī','hall, atrium',0,'ātri'],
+  ['surgō, -ere, surrēxī','get up',0,'surrēx'],
+  ['Metella, -ae','of Caecilius’s house; now in Mantua',0,'Metell'],
+  ['Grumiō, -ōnis','the cook, travelling in Italy',0,'Grumi'],
+  ['Porcius Prīscus *','Grumio’s friend; Grumio calls him “Papa”',0,'Prīsc|Porci'],
+  ['vīlla, -ae','country house',0,'vīll'],
+  ['hospes, hospitis','host',0,'hospes'],
+  ['iter faciō','make a journey, travel',0,'iter'],
+  ['perveniō, -īre, pervēnī','reach, arrive',0,'pervēn'],
+  ['Pūblius, -ī','a Pompeian',0,'Pūbli'],
+  ['nārrō, -āre','tell',0,'nārr'],
+  ['lacrimō, -āre','cry',0,'lacrim'],
+  ['mōns, montis','mountain — Vesuvius',0,'mōns|mont'],
+  ['ārdeō, -ēre, ārsī','burn, be on fire',0,'ārs|ārd'],
+  ['āmittō, -ere, āmīsī','lose',0,'āmīs'],
+  ['cūrō, -āre','look after',0,'cūrat'],
+  ['Mantua, -ae *','Mantua, a town in north Italy',0,'Mantu'],
+  ['aeger, aegra *','ill, sick',0,'aegra'],
+  ['tremō, -ere *','shake, tremble',0,'tremē'],
+  ['cadō, -ere, cecidī','fall',0,'cecid'],
+  ['Caecilius, -ī','Lucia’s household in Pompeii',0,'Caecili'],
+  ['sollicitus, -a, -um','worried',0,'sollicit'],
+  ['tēcum *','with you',0,'tēcum'],
+  ['cum + subjunctive','when; since',1,'cum '],
+  ['-ret, -rent, -rem','imperfect subjunctive',1,'ret|rent|ssem|sset'],
+  ['-isset, -issem','pluperfect subjunctive',1,'isset|issem'],
+];
+
+const SECTIONS = [
+{
+  title:'Pars I — Nūntius',
+  paras:[
+    { html:`<p class="latin">
+        paucīs post* diēbus Lūcia iterum in portū erat. ${pt('cum')} nāvēs ${pt('spectāret')}, nauta senex ad eam vēnit.
+        ${sp('“tūne Lūcia Pompēiāna es?”')} rogāvit. Lūcia, ${pt('cum')} nautam nōn ${pt('cognōvisset')}, timēbat.
+        ${sp('“ego sum Lūcia,”')} inquit. nauta eī epistulam trādidit.
+        ${sp('“ex Ītaliā vēnī,”')} inquit. ${sp('“fēmina, nōmine* Metella, hanc epistulam mihi dedit.”')}
+      </p>`,
+      glosses:[['paucīs post diēbus*','a few days later'],['nōmine*','by name, called (nōmen)']],
+      comp:[
+        {k:'comp', q:'Where was Lucia, and what was she doing when the old sailor came up to her?', min:12,
+         model:'In the harbour again, watching the ships.', lat:'Lūcia iterum in portū erat. cum nāvēs spectāret, nauta senex ad eam vēnit'},
+        {k:'comp', q:'What does the sailor ask her?', min:8,
+         model:'Whether she is Lucia of Pompeii.', lat:'“tūne Lūcia Pompēiāna es?”'},
+        {k:'comp', q:'Why is Lucia afraid?', min:10,
+         model:'Because she does not know (recognize) the sailor.', lat:'cum nautam nōn cognōvisset, timēbat'},
+        {k:'comp', q:'What does the sailor hand her, and who gave it to him?', min:12,
+         model:'A letter. A woman called Metella gave it to him, in Italy.', lat:'nauta eī epistulam trādidit … “fēmina, nōmine Metella, hanc epistulam mihi dedit.”'},
+      ]},
+    { html:`<p class="latin">
+        ${pt('cum')} nōmen Metellae ${pt('audīvisset')}, Lūcia epistulam diū tenuit, sed nōn aperuit.
+        ${pt('cum')} nauta ${pt('discessisset')}, domum cucurrit. Claudia in ātriō sedēbat.
+        ${pt('cum')} Lūcia ātrium ${pt('intrāvisset')}, Claudia surrēxit*. Lūcia, ${pt('cum')} per viās ${pt('cucurrisset')},
+        fessa erat. epistulam Claudiae dedit. ${sp('“tū lege,”')} inquit. ${sp('“ego timeō.”')}
+      </p>`,
+      glosses:[['surrēxit*','stood up (surgō)']],
+      comp:[
+        {k:'comp', q:'What does Lucia do with the letter once she hears Metella’s name?', min:12,
+         model:'She holds it for a long time, but does not open it.', lat:'Lūcia epistulam diū tenuit, sed nōn aperuit'},
+        {k:'comp', q:'When does she run home?', min:8,
+         model:'After the sailor has left.', lat:'cum nauta discessisset, domum cucurrit'},
+        {k:'comp', q:'What is Claudia doing, and what does she do when Lucia comes in?', min:12,
+         model:'She is sitting in the atrium. When Lucia comes in, she stands up.', lat:'Claudia in ātriō sedēbat. cum Lūcia ātrium intrāvisset, Claudia surrēxit'},
+        {k:'comp', q:'Why is Lucia tired, and what does she ask Claudia to do?', min:15,
+         model:'She has run through the streets. She asks Claudia to read the letter, because she is afraid.',
+         lat:'cum per viās cucurrisset, fessa erat … “tū lege … ego timeō.”'},
+      ]},
+  ],
+  lf:[
+    {k:'spot', q:'Click the imperfect subjunctive.', words:['cum','nāvēs','spectāret','nauta','senex','vēnit'], target:2,
+     note:'spectāret — infinitive spectāre + -t. Imperfect subjunctive: she was watching at the same moment he came.',
+     hint:'One verb is the main verb (perfect indicative). The other looks like an infinitive with an ending stuck on.'},
+    {k:'label', q:'<em>cum nauta <b>discessisset</b></em> — label it.', word:'discessisset',
+     opts:['Imperfect subjunctive — while he was leaving','Pluperfect subjunctive — when he had left','Pluperfect indicative — he had left'], correct:1,
+     note:'discess- (perfect stem) + -isse- + -t. Pluperfect subjunctive: the sailor was gone before Lucia ran.',
+     hint:'Look for -isse- in the middle.'},
+    {k:'mc', q:'<em>cum nāvēs spectāret, nauta vēnit.</em> — how do the two actions fit together in time?',
+     opts:['She was in the middle of watching when he arrived.','She finished watching, and then he arrived.','He arrived, and then she started watching.'],
+     correct:0, ok:'Yes. Imperfect subjunctive = the background is still going on when the main event happens.',
+     err:'Look at the tense of spectāret. Imperfect means ongoing, not finished.'},
+    {k:'mc', q:'<em>Lūcia, cum nautam nōn cognōvisset, timēbat.</em> — which meaning of cum fits best?',
+     opts:['since — it gives the reason she was afraid','with — cum goes with nautam','when — it marks the moment she became afraid'],
+     correct:0, ok:'Right. Not knowing him is the reason for the fear, so since (because) fits best. when is possible, but weaker.',
+     err:'cum is followed by a whole clause ending in a subjunctive, so it is not with. Is the clause a moment, or a reason?'},
+    {k:'write', q:'Paragraph 2 has four cum clauses in a row, all pluperfect. What does that do to the pace of the scene?',
+     min:30, look:['each pluperfect clause finishes one action before the next starts','the scene moves step by step, quickly: heard → left → entered → ran'],
+     model:'Each pluperfect cum clause closes one event before the main verb opens the next: she had heard, so she held it; he had gone, so she ran; she had come in, so Claudia stood. It reads like a chain of quick steps — Lucia never stops moving until she hands the letter over.'},
+  ]
+},
+{
+  title:'Pars II — Verba Metellae',
+  paras:[
+    { html:`<p class="latin">Claudia epistulam aperuit et lēgit:</p>
+      <div class="letter"><p class="latin">
+        Metella Lūciae suae salūtem.<br>
+        Grumiō noster, ${pt('cum')} per Ītaliam iter* ${pt('faceret')}, ad vīllam Porciī Prīscī* pervēnit.
+        Prīscus, quem Grumiō ${sp('“Papam”')} vocat, hospes* optimus est.
+        ${pt('cum')} Grumiō ibi ${pt('cēnāret')}, virum Pompēiānum cognōvit. nōmen* virī erat Pūblius.
+      </p></div>`,
+      glosses:[['salūtem','greetings — Metella (sends) greetings to her Lucia'],['iter* faciō','travel, make a journey'],['hospes*','host'],['nōmen*','name'],['Porcius Prīscus*','a friend of Grumio; Grumio calls him Papa']],
+      comp:[
+        {k:'comp', q:'Who wrote the letter, and to whom?', min:8,
+         model:'Metella wrote it, to Lucia.', lat:'Metella Lūciae suae salūtem'},
+        {k:'comp', q:'What was Grumio doing when he reached Priscus’s house?', min:10,
+         model:'Travelling through Italy.', lat:'cum per Ītaliam iter faceret, ad vīllam Porciī Prīscī pervēnit'},
+        {k:'comp', q:'What does Grumio call Priscus, and what sort of host is he?', min:10,
+         model:'“Papa.” He is an excellent host.', lat:'quem Grumiō “Papam” vocat, hospes optimus est'},
+        {k:'comp', q:'Whom did Grumio meet while he was dining there?', min:10,
+         model:'A man from Pompeii called Publius.', lat:'cum Grumiō ibi cēnāret, virum Pompēiānum cognōvit. nōmen virī erat Pūblius'},
+      ]},
+    { html:`<div class="letter"><p class="latin">
+        ${pt('cum')} Pūblius dē Pompēiīs ${pt('nārrāret')}, omnēs lacrimābant. ${pt('cum')} mōns ${pt('ārsisset')}, Pūblius omnia āmīsit;
+        nunc puellam Pompēiānam cūrat. ${pt('cum')} Grumiō puellam ${pt('vīdisset')}, statim dē tē cōgitāvit:
+        puella enim Pompēiāna est, nōn magna, et in viā tuā habitābat*.
+        ${pt('cum')} Grumiō Mantuam* ${pt('advēnisset')}, omnia mihi nārrāvit. ego, ${pt('cum')} haec ${pt('audīvissem')},
+        statim hanc epistulam scrīpsī. ego Mantuā discēdere nōn possum, quod aegra* sum.
+        tū, sī potes, ad Prīscum nāvigā. fortasse puellam cognōscēs. valē.
+      </p></div>`,
+      glosses:[['habitābat*','used to live (habitō)'],['Mantua*','a town in the north of Italy (Mantuam = to Mantua, Mantuā = from Mantua)'],['aegra*','ill']],
+      comp:[
+        {k:'comp', q:'What was everyone doing while Publius talked about Pompeii?', min:8,
+         model:'Crying.', lat:'cum Pūblius dē Pompēiīs nārrāret, omnēs lacrimābant'},
+        {k:'comp', q:'What happened to Publius when the mountain burned, and whom does he look after now?', min:15,
+         model:'He lost everything. Now he looks after a girl from Pompeii.', lat:'cum mōns ārsisset, Pūblius omnia āmīsit; nunc puellam Pompēiānam cūrat'},
+        {k:'comp', q:'Why did Grumio think of Lucia as soon as he saw the girl? Give two reasons.', min:15,
+         model:'The girl is from Pompeii, she is young, and she used to live in Lucia’s street.',
+         lat:'puella enim Pompēiāna est, nōn magna, et in viā tuā habitābat'},
+        {k:'comp', q:'Why can’t Metella go herself, and what does she ask Lucia to do?', min:15,
+         model:'She is ill. She asks Lucia to sail to Priscus, if she can — perhaps she will recognize the girl.',
+         lat:'quod aegra sum. tū, sī potes, ad Prīscum nāvigā. fortasse puellam cognōscēs'},
+      ]},
+  ],
+  lf:[
+    {k:'fill', q:'Complete from the text: <em>Grumiō noster, cum per Ītaliam iter ___________, ad vīllam Porciī Prīscī pervēnit.</em>',
+     answer:'faceret', hint:'Infinitive facere + the ending for “he”.',
+     note:'faceret — imperfect subjunctive of faciō. He was in the middle of his travels when he reached the house.'},
+    {k:'label', q:'<em>cum Grumiō Mantuam <b>advēnisset</b></em> — label it.', word:'advēnisset',
+     opts:['Imperfect subjunctive','Pluperfect subjunctive','Perfect indicative'], correct:1,
+     note:'advēn- + -isse- + -t. He had arrived first; then he told Metella everything.',
+     hint:'Find the -isse- block.'},
+    {k:'spot', q:'Click the pluperfect subjunctive.', words:['ego','cum','haec','audīvissem','statim','epistulam','scrīpsī'], target:3,
+     note:'audīvissem — -isse- + -m: “when I had heard”. The -m tells you Metella is talking about herself.',
+     hint:'scrīpsī is the main verb. The other verb has -isse- in it.'},
+    {k:'mc', q:'<em>cum Pūblius dē Pompēiīs nārrāret, omnēs lacrimābant.</em> — when did the crying happen?',
+     opts:['While Publius was still telling the story.','After he had finished telling it.','Before he began.'],
+     correct:0, ok:'Yes. Imperfect subjunctive, imperfect main verb: the telling and the crying run side by side.',
+     err:'nārrāret is imperfect — the telling is still going on.'},
+    {k:'write', q:'Nobody in this letter saw anything for themselves except Grumio. Use two cum clauses from the letter to trace how the news reached Lucia.',
+     min:35, look:['cum Grumiō ibi cēnāret … cognōvit — Grumio met Publius','cum Grumiō Mantuam advēnisset, omnia mihi nārrāvit — Grumio told Metella','cum haec audīvissem … scrīpsī — Metella wrote'],
+     model:'Grumio met Publius while he was dining at Priscus’s (cum Grumiō ibi cēnāret). When he had reached Mantua, he told Metella (cum Grumiō Mantuam advēnisset). When she had heard it, she wrote to Lucia (cum haec audīvissem). Every step is second-hand — Lucia is three people away from the man himself.'},
+  ],
+  memoria:{
+    prev:`Episode I: <em>vir pōculum tenēns — sed male tenēns. manus frācta. puella rīdēns. iānua clausa.</em>`,
+    lat:`${pt('cum')} parva ${pt('essem')}, in domō Caeciliī cēnābāmus.<br>
+      ${pt('cum')} vir pōculum ${pt('tenēret')}, manus eius tremēbat*.<br>
+      ${pt('cum')} pōculum ${pt('cecidisset')}, puella rīsit.<br>
+      ${pt('cum')} omnēs ${pt('rīdērent')}, ille nōn rīsit.<br>
+      nōmen eius… nōmen eius erat Pūblius.`,
+    eng:'When I was little, we were dining in Caecilius’s house. When the man was holding a cup, his hand was shaking. When the cup had fallen, a girl laughed. When everyone was laughing, he did not laugh. His name… his name was Publius.',
+    glosses:[['tremēbat*','was shaking (tremō)'],['cecidisset','had fallen (cadō, cecidī)']],
+    qs:[
+      {k:'label', q:'<em>cum pōculum <b>cecidisset</b></em> — label it.', word:'cecidisset',
+       opts:['Imperfect subjunctive — while the cup was falling','Pluperfect subjunctive — when the cup had fallen','Perfect indicative — the cup fell'], correct:1,
+       note:'cecid- + -isse- + -t. The cup hit the floor first; the laugh came after.',
+       hint:'Same -isse- block as audīvissem in the letter.'},
+      {k:'mc', q:'In Episode I the memory was <em>puella rīdēns</em> — a girl laughing. What do the cum clauses add?',
+     opts:['Order and cause: the cup fell first, then she laughed, and everyone laughed except him.','Nothing — it is the same picture in more words.','They tell us the girl’s name.'],
+       correct:0, ok:'Exactly. Participles gave Lucia pictures. Cum clauses put the pictures in order — and the order is a story.',
+       err:'Compare the two versions. Which one tells you what happened first?'},
+      {k:'write', q:'The man in the memory has a hand that shakes. Why might Lucia want to see the “Publius” in Italy for herself?',
+       min:30, look:['the real Publius’s hand shook / was broken','she could check whether this man’s hand is the same'],
+       model:'Her memory says Publius’s hand shook and could not hold a cup — the broken hand from Episode I. If the man in Italy is Publius, his hand should be the same. It is the one thing she could check with her own eyes.'},
+    ]
+  }
+},
+{
+  title:'Pars III — Cōnsilium',
+  paras:[
+    { html:`<p class="latin">
+        ${pt('cum')} Claudia epistulam ${pt('lēgisset')}, Lūcia diū tacēbat. tandem ${sp('“Pūblium memoriā teneō,”')} inquit.
+        ${sp(`“${pt('cum')} parva ${pt('essem')}, ad domum Caeciliī saepe veniēbat.”`)}
+        Claudia, ${pt('cum')} hoc ${pt('audīvisset')}, laeta erat. ${sp('“optimē!”')} inquit. ${sp('“amīcus tuus vīvit!”')}
+        sed Lūcia nōn rīdēbat.
+      </p>`,
+      glosses:[['memoriā teneō','I remember (Episode I)']],
+      comp:[
+        {k:'comp', q:'What does Lucia do when Claudia has finished reading?', min:8,
+         model:'She is silent for a long time.', lat:'cum Claudia epistulam lēgisset, Lūcia diū tacēbat'},
+        {k:'comp', q:'How does Lucia know Publius?', min:12,
+         model:'When she was little, he often came to Caecilius’s house.', lat:'“cum parva essem, ad domum Caeciliī saepe veniēbat.”'},
+        {k:'comp', q:'How does Claudia react, and why?', min:12,
+         model:'She is happy, because Lucia’s friend is alive.', lat:'laeta erat. “optimē!” inquit. “amīcus tuus vīvit!”'},
+        {k:'comp', q:'Which detail shows Lucia does not share Claudia’s happiness?', min:8,
+         model:'She is not smiling.', lat:'sed Lūcia nōn rīdēbat'},
+      ]},
+    { html:`<p class="latin">
+        ${sp('“cūr nōn laeta es?”')} rogāvit Claudia. ${sp('“nesciō,”')} respondit* Lūcia.
+        ${sp('“sed ad Ītaliam nāvigāre volō. Pūblium vidēre volō.”')}
+        Claudia, ${pt('cum')} Lūciam tam sollicitam* ${pt('vīdisset')}, diū cōgitābat.
+        Claudia, ${pt('cum')} Lūciam ${pt('amāret')}, eam sōlam mittere nōlēbat*.
+        tandem ${sp('“nāvigābimus,”')} inquit, ${sp('“sed ego tēcum* veniam.”')}
+      </p>`,
+      glosses:[['respondit*','answered'],['sollicitam*','worried'],['nōlēbat*','did not want (nōlō)'],['tēcum*','with you (tē + cum)'],['sōlam','alone']],
+      comp:[
+        {k:'comp', q:'What does Claudia ask, and what is Lucia’s first answer?', min:12,
+         model:'Why she is not happy. Lucia says she does not know.', lat:'“cūr nōn laeta es?” … “nesciō,” respondit Lūcia'},
+        {k:'comp', q:'What does Lucia want to do?', min:10,
+         model:'Sail to Italy and see Publius.', lat:'“sed ad Ītaliam nāvigāre volō. Pūblium vidēre volō.”'},
+        {k:'comp', q:'Why does Claudia think for a long time, and why won’t she send Lucia alone?', min:15,
+         model:'She has seen how worried Lucia is. She loves her, so she does not want to send her alone.',
+         lat:'cum Lūciam tam sollicitam vīdisset, diū cōgitābat … cum Lūciam amāret, eam sōlam mittere nōlēbat'},
+        {k:'comp', q:'What does Claudia decide?', min:10,
+         model:'They will sail — and she will go with Lucia.', lat:'“nāvigābimus,” inquit, “sed ego tēcum veniam.”'},
+      ]},
+  ],
+  lf:[
+    {k:'label', q:'<em>cum parva <b>essem</b></em> — label it.', word:'essem',
+     opts:['Imperfect subjunctive — when I was','Pluperfect subjunctive — when I had been','Present indicative — I am'], correct:0,
+     note:'esse + -m. Imperfect subjunctive of sum: “when I was little” — a whole stretch of time, not one moment.',
+     hint:'What is the infinitive of sum? Add an ending to it.'},
+    {k:'fill', q:'Complete from the text: <em>Claudia, cum Lūciam tam sollicitam ___________, diū cōgitābat.</em>',
+     answer:'vīdisset', hint:'Perfect stem vīd- + the pluperfect subjunctive block.',
+     note:'vīdisset — she had seen how worried Lucia was, and that made her think.'},
+    {k:'mc', q:'<em>Claudia, cum Lūciam amāret, eam sōlam mittere nōlēbat.</em> — which meaning of cum fits?',
+     opts:['since — loving Lucia is the reason','when — loving Lucia is a moment in time','with — Claudia is with Lucia'],
+     correct:0, ok:'Yes. Love is not an event that happens at one moment — it is a reason. Since she loved Lucia, she would not send her alone.',
+     err:'Try “when Claudia was loving Lucia” — it sounds odd. Is the clause telling you when, or why?'},
+    {k:'spot', q:'Click the word where cum means <em>with</em>.', words:['nāvigābimus','sed','ego','tēcum','veniam'], target:3,
+     note:'tēcum = tē + cum, with you. When cum is glued to a pronoun, it is always the preposition.',
+     hint:'Look for cum hiding at the end of a word.'},
+    {k:'write', q:'Claudia hears good news; Lucia hears something wrong. Use a Latin phrase from Part III to explain why they react so differently.',
+     min:35, look:['Claudia: amīcus tuus vīvit — she thinks a friend is alive','Lucia: nōn rīdēbat / nesciō — the memory of the shaking hand troubles her'],
+     model:'Claudia only hears the letter: a friend from Pompeii is alive (amīcus tuus vīvit), so she is happy. Lucia hears it with the memory behind it — the cup, the shaking hand, the man who did not laugh — and she cannot say why it worries her (nesciō), only that she has to see him.'},
+  ]
+},
+];
+
+const DRILL = {
+  cats:{
+    ip:{label:'Imperfect or pluperfect?', color:'#1a6a9c', fixed:true},
+    cw:{label:'Which cum?', color:'#7a4a00', fixed:true},
+    tr:{label:'Best translation', color:'#1a7a40'},
+  },
+  ref:`<table class="vt">
+    <tr><th>Form</th><th>How to spot it</th><th>Examples</th><th>Translate</th></tr>
+    <tr><td><b>Imperfect subjunctive</b></td><td>infinitive + ending</td><td><em>spectāret, faceret, esset, essem, rīdērent</em></td><td>when / while … was …-ing</td></tr>
+    <tr><td><b>Pluperfect subjunctive</b></td><td>perfect stem + -isse- + ending</td><td><em>discessisset, audīvissem, cecidisset, fuisset</em></td><td>when / after … had …-ed</td></tr>
+    <tr><td>Imperfect indicative <i>(decoy)</i></td><td>-ba-</td><td><em>sedēbat, lacrimābant</em></td><td>was …-ing — not subjunctive</td></tr>
+    <tr><td>Pluperfect indicative <i>(decoy)</i></td><td>perfect stem + -era-</td><td><em>spectāverat, vēnerat</em></td><td>had …-ed — not subjunctive</td></tr></table>
+    <table class="vt"><tr><th>cum + …</th><th>Meaning</th></tr>
+    <tr><td>one ablative noun (or glued on: <em>tēcum, sēcum</em>)</td><td>with</td></tr>
+    <tr><td>a clause ending in a subjunctive — a moment</td><td>when</td></tr>
+    <tr><td>a clause ending in a subjunctive — a reason</td><td>since, because</td></tr></table>`,
+  items:[
+    {cat:'ip', s:`cum Lūcia in portū ${tg('stāret')}, nauta vēnit.`, q:'What is <em>stāret</em>?', opts:['imperfect subjunctive','pluperfect subjunctive','indicative'], co:0, note:'stāre + -t. She was standing there when he came.'},
+    {cat:'ip', s:`cum nauta ${tg('discessisset')}, Lūcia domum cucurrit.`, q:'What is <em>discessisset</em>?', opts:['imperfect subjunctive','pluperfect subjunctive','indicative'], co:1, note:'discess- + -isse- + -t. He had left before she ran.'},
+    {cat:'ip', s:`Claudia in ātriō ${tg('sedēbat')}.`, q:'What is <em>sedēbat</em>?', opts:['imperfect subjunctive','pluperfect subjunctive','indicative'], co:2, note:'-ba- = imperfect indicative. No cum, and no -re- before the ending.'},
+    {cat:'ip', s:`cum Grumiō ibi ${tg('cēnāret')}, Pūblium cognōvit.`, q:'What is <em>cēnāret</em>?', opts:['imperfect subjunctive','pluperfect subjunctive','indicative'], co:0, note:'cēnāre + -t. He met Publius during dinner.'},
+    {cat:'ip', s:`cum Metella haec ${tg('audīvisset')}, epistulam scrīpsit.`, q:'What is <em>audīvisset</em>?', opts:['imperfect subjunctive','pluperfect subjunctive','indicative'], co:1, note:'audīv- + -isse- + -t. First she heard, then she wrote.'},
+    {cat:'ip', s:`cum parva ${tg('essem')}, in domō Caeciliī habitābam.`, q:'What is <em>essem</em>?', opts:['imperfect subjunctive','pluperfect subjunctive','indicative'], co:0, note:'esse + -m: when I was little.'},
+    {cat:'ip', s:`Lūcia nāvēs saepe ${tg('spectāverat')}.`, q:'What is <em>spectāverat</em>?', opts:['imperfect subjunctive','pluperfect subjunctive','indicative'], co:2, note:'-erat = pluperfect indicative: she had often watched. The subjunctive would be spectāvisset.'},
+    {cat:'ip', s:`cum omnēs ${tg('rīdērent')}, ille nōn rīsit.`, q:'What is <em>rīdērent</em>?', opts:['imperfect subjunctive','pluperfect subjunctive','indicative'], co:0, note:'rīdēre + -nt. Everyone was laughing at the time.'},
+    {cat:'ip', s:`cum pōculum ${tg('cecidisset')}, puella rīsit.`, q:'What is <em>cecidisset</em>?', opts:['imperfect subjunctive','pluperfect subjunctive','indicative'], co:1, note:'cecid- + -isse- + -t. The cup had fallen; then she laughed.'},
+    {cat:'ip', s:`Grumiō Mantuam ${tg('advēnit')}.`, q:'What is <em>advēnit</em>?', opts:['imperfect subjunctive','pluperfect subjunctive','indicative'], co:2, note:'Perfect indicative: Grumio arrived. A plain statement — no cum clause.'},
+    {cat:'ip', s:`cum Claudia epistulam ${tg('lēgisset')}, Lūcia tacēbat.`, q:'What is <em>lēgisset</em>?', opts:['imperfect subjunctive','pluperfect subjunctive','indicative'], co:1, note:'lēg- + -isse- + -t. Claudia had finished reading.'},
+    {cat:'ip', s:`cum Pūblius dē Pompēiīs ${tg('nārrāret')}, omnēs lacrimābant.`, q:'What is <em>nārrāret</em>?', opts:['imperfect subjunctive','pluperfect subjunctive','indicative'], co:0, note:'nārrāre + -t. The story was still being told.'},
+
+    {cat:'cw', s:`Claudia ${tg('cum')} Lūciā ad portum ambulāvit.`, q:'What does <em>cum</em> mean here?', opts:['when','since','with'], co:2, note:'cum + one ablative noun (Lūciā), and no subjunctive: with Lucia.'},
+    {cat:'cw', s:`${tg('cum')} Lūcia ātrium intrāvisset, Claudia surrēxit.`, q:'What does <em>cum</em> mean here?', opts:['when','since','with'], co:0, note:'A clause ending in a subjunctive, giving a moment: when Lucia had come in.'},
+    {cat:'cw', s:`Lūcia, ${tg('cum')} nautam nōn cognōvisset, timēbat.`, q:'What does <em>cum</em> mean here?', opts:['when','since','with'], co:1, note:'The clause gives the reason for her fear: since she did not know the sailor.'},
+    {cat:'cw', s:`Grumiō ${tg('cum')} amīcīs cēnābat.`, q:'What does <em>cum</em> mean here?', opts:['when','since','with'], co:2, note:'cum amīcīs — with friends. amīcīs is ablative plural; the verb cēnābat is indicative.'},
+    {cat:'cw', s:`${tg('cum')} nāvēs spectāret, nauta vēnit.`, q:'What does <em>cum</em> mean here?', opts:['when','since','with'], co:0, note:'A moment in time: when she was watching the ships.'},
+    {cat:'cw', s:`Claudia, ${tg('cum')} Lūciam amāret, eam sōlam nōn mīsit.`, q:'What does <em>cum</em> mean here?', opts:['when','since','with'], co:1, note:'Love is a reason, not a moment: since she loved Lucia.'},
+    {cat:'cw', s:`Pūblius ${tg('cum')} puellā Pompēiānā habitat.`, q:'What does <em>cum</em> mean here?', opts:['when','since','with'], co:2, note:'cum puellā — with a girl. One ablative noun phrase, no subjunctive.'},
+    {cat:'cw', s:`${tg('cum')} Grumiō Mantuam advēnisset, omnia Metellae nārrāvit.`, q:'What does <em>cum</em> mean here?', opts:['when','since','with'], co:0, note:'A moment: when he had arrived in Mantua.'},
+    {cat:'cw', s:`Metella, ${tg('cum')} aegra esset, Mantuā discēdere nōn poterat.`, q:'What does <em>cum</em> mean here?', opts:['when','since','with'], co:1, note:'Being ill is the reason she could not leave: since she was ill.'},
+
+    {cat:'tr', s:`cum Lūcia nāvēs spectāret, nauta vēnit.`, q:'Best translation?', opts:['When Lucia was watching the ships, a sailor came.','When Lucia had watched the ships, a sailor came.','A sailor came with Lucia to watch the ships.'], co:0, note:'Imperfect subjunctive: was watching — at the same time.'},
+    {cat:'tr', s:`cum nauta discessisset, Lūcia domum cucurrit.`, q:'Best translation?', opts:['While the sailor was leaving, Lucia ran home.','When the sailor had left, Lucia ran home.','Lucia ran home with the sailor.'], co:1, note:'Pluperfect subjunctive: had left — first.'},
+    {cat:'tr', s:`cum Grumiō ibi cēnāret, virum cognōvit.`, q:'Best translation?', opts:['After Grumio had dined there, he met a man.','Grumio dined there with a man he knew.','While Grumio was dining there, he met a man.'], co:2, note:'cēnāret is imperfect: during dinner.'},
+    {cat:'tr', s:`cum haec audīvissem, epistulam scrīpsī.`, q:'Best translation?', opts:['When I had heard these things, I wrote a letter.','When I was hearing these things, I was writing a letter.','When you had heard these things, you wrote a letter.'], co:0, note:'-issem: I had heard. scrīpsī: I wrote.'},
+    {cat:'tr', s:`cum parva essem, Pūblium cognōvī.`, q:'Best translation?', opts:['When Publius was little, I knew him.','When I was little, I knew Publius.','Since I had been little, I knew Publius.'], co:1, note:'essem has the -m ending: I. parva is feminine, so it is Lucia who was little.'},
+    {cat:'tr', s:`Claudia, cum Lūciam amāret, eam nōn relīquit.`, q:'Best translation?', opts:['Claudia, with Lucia loving her, did not leave.','When Claudia had loved Lucia, she left her.','Since Claudia loved Lucia, she did not leave her.'], co:2, note:'A reason, so since. amāret is imperfect: she loved her (and still did).'},
+    {cat:'tr', s:`cum pōculum cecidisset, puella rīsit.`, q:'Best translation?', opts:['When the cup had fallen, a girl laughed.','While the cup was falling, a girl was laughing.','A girl laughed with the cup.'], co:0, note:'Pluperfect: the cup fell first. rīsit is perfect: laughed.'},
+    {cat:'tr', s:`cum omnēs rīdērent, ille nōn rīsit.`, q:'Best translation?', opts:['When everyone had laughed, he laughed too.','When everyone was laughing, he did not laugh.','He did not laugh with everyone.'], co:1, note:'Imperfect subjunctive: they were laughing — and he was not.'},
+  ]
+};
+
+
+const EPI = SERIES.findIndex(e=>e.r===META.roman);
+const NEXT = SERIES[EPI+1], PREV = SERIES[EPI-1];
+$('series').innerHTML = `<span class="lbl">Episode</span>` + SERIES.map(e=>
+  `<a href="${e.file}" class="${e.r===META.roman?'cur':''}" title="${e.r} · ${e.t} — ${e.g}">${e.r}</a>`).join('');
+
+function vocabBar(txt){
+  const clean=(txt||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+  const rows = VB.filter(([l,d,n,st]) => st.split('|').some(x => clean.includes(x)));
+  const use = rows.length ? rows : VB;
+  return `<div class="vocab-bar"><h4>📌 On this page</h4>
+    ${use.map(([l,d,n])=>`<div class="vb-row"><span class="vb-lat">${l}</span>${n?`<span class="vt-n">${META.vtag}</span>`:''}<br><span class="vb-def">${d}</span></div>`).join('')}
+    <div class="vb-note">Only words on this page are listed. <span class="vt-n" style="vertical-align:baseline">${META.vtag}</span> = ${META.vtagNote}. <b>*</b> = not on your Stages 1–22 lists; glossed under the paragraph.</div></div>`;
+}
+
+/* ═══ state ═══ */
+const S = { sec:0, ans:{}, done:{}, fb:{}, pick:{}, right:0, asked:0, refl:0, reflTotal:0,
+            pr:{score:0,total:0,cats:new Set(Object.keys(DRILL.cats))} };
+const SELF = k => k==='write' || k==='comp';
+const eachQ = fn => SECTIONS.forEach((s,si)=>{
+  s.paras.forEach((p,pi)=>p.comp.forEach((q,qi)=>fn(q,si,pi,qi)));
+  (s.lf||[]).forEach((q,qi)=>fn(q,si,'lf',qi));
+  if(s.memoria) s.memoria.qs.forEach((q,qi)=>fn(q,si,'m',qi));
+});
+let autoTotal=0;
+eachQ(q=>{ if(SELF(q.k)) S.reflTotal++; else autoTotal++; });
+
+let MODE='home';
+function setMode(m){
+  MODE=m;
+  $('tb-home').classList.toggle('on',m==='home');
+  $('tb-story').classList.toggle('on',m==='story');
+  $('tb-prac').classList.toggle('on',m==='practice');
+  updateBar();
+}
+function updateBar(){
+  if(MODE==='practice'){
+    const p=S.pr;
+    $('score').textContent = p.total?`🎯 Practice: ${p.score}/${p.total} (${Math.round(100*p.score/p.total)}%)`:'🎯 Practice';
+    $('prog').style.width = '0%';
+    return;
+  }
+  $('score').textContent = `✓ ${S.right}/${autoTotal} checked   ·   ✎ ${S.refl}/${S.reflTotal} written`;
+  $('prog').style.width = Math.round(((S.right + S.refl)/(autoTotal+S.reflTotal))*100)+'%';
+}
+
+/* ═══ question rendering ═══ */
+function qid(si,pi,qi){ return `q_${si}_${pi}_${qi}`; }
+function optHTML(q,id,st){
+  const pk=S.pick[id];
+  return q.opts.map((o,i)=>{
+    let c='opt';
+    if(st!==undefined&&pk!==undefined){ if(i===pk) c+=(pk===q.correct?' ok':' no'); else if(i===q.correct&&pk!==q.correct) c+=' ok'; }
+    return `<button class="${c}" id="${id}-o${i}" onclick="checkPick('${id}',${i})" ${st?'disabled':''}>${o}</button>`;
+  }).join('');
+}
+function renderQ(q, id, n){
+  const st = S.done[id];
+  let body = '';
+  if(q.k==='fill'){
+    body = `<div class="q-row">
+      <input class="ans" id="${id}-in" placeholder="Scrībe hīc…" value="${S.ans[id]||''}" ${st?'disabled':''}
+        onkeydown="if(event.key==='Enter')checkFill('${id}')">
+      <button class="btn" id="${id}-b" onclick="checkFill('${id}')" ${st?'disabled':''}>Check</button>
+      ${q.hint?`<button class="btn ghost" onclick="showHint('${id}')">Hint</button>`:''}
+    </div>`;
+  } else if(q.k==='spot'){
+    const pk = S.pick[id];
+    body = `<div class="q-row">${q.words.map((w,i)=>{
+      let c='chip'; if(st!==undefined&&pk!==undefined){ if(i===pk) c+= (pk===q.target?' ok':' no'); else if(i===q.target&&pk!==q.target) c+=' ok'; }
+      return `<button class="${c}" id="${id}-w${i}" onclick="checkSpot('${id}',${i})" ${st?'disabled':''}>${w}</button>`;}).join('')}</div>
+      ${q.hint?`<div class="q-row" style="margin-top:8px"><button class="btn ghost" onclick="showHint('${id}')">Hint</button></div>`:''}`;
+  } else if(q.k==='label'){
+    body = optHTML(q,id,st) + (q.hint?`<button class="btn ghost" onclick="showHint('${id}')">Hint</button>`:'');
+  } else if(q.k==='mc'){
+    body = optHTML(q,id,st);
+  } else if(q.k==='comp'){
+    body = `<textarea class="ans" id="${id}-in" rows="2" placeholder="Answer in English…"
+        oninput="gateWrite('${id}',${q.min})" ${st?'disabled':''}>${S.ans[id]||''}</textarea>
+      <div class="q-row" style="margin-top:8px">
+        <button class="btn" id="${id}-b" onclick="revealComp('${id}')" ${st||(S.ans[id]||'').trim().length<q.min?'disabled':''}>Check my answer</button>
+        <span style="font-size:.72rem;color:#9a7b55" id="${id}-cnt"></span>
+      </div>`;
+  } else if(q.k==='write'){
+    body = `<textarea class="ans" id="${id}-in" rows="3" placeholder="Write your answer, then check it…"
+        oninput="gateWrite('${id}',${q.min})" ${st?'disabled':''}>${S.ans[id]||''}</textarea>
+      <div class="q-row" style="margin-top:8px">
+        <button class="btn" id="${id}-b" onclick="revealModel('${id}')" ${st||(S.ans[id]||'').trim().length<q.min?'disabled':''}>Compare with a model answer</button>
+        <span style="font-size:.72rem;color:#9a7b55" id="${id}-cnt"></span>
+      </div>`;
+  }
+  return `<div class="q ${st==='ok'?'done':st==='no'?'miss':''}" id="${id}">
+    <div class="q-num">${n}</div>
+    <div class="q-text">${q.q}</div>
+    ${body}
+    ${q.hint?`<div class="hintline" id="${id}-h">💡 ${q.hint}</div>`:''}
+    <div class="fb${S.fb[id]?' show '+S.fb[id].cls:''}" id="${id}-f">${S.fb[id]?S.fb[id].html:''}</div>
+  </div>`;
+}
+function findQ(id){
+  const [,si,pi,qi] = id.split('_');
+  const s = SECTIONS[+si];
+  if(pi === 'm')  return s.memoria.qs[+qi];
+  if(pi === 'lf') return s.lf[+qi];
+  return s.paras[+pi].comp[+qi];
+}
+function mark(id, ok, html, cls){
+  const box=$(id), fb=$(id+'-f');
+  const k = cls||(ok?'good':'bad');
+  box.classList.add(ok?'done':'miss');
+  fb.className='fb show '+k;
+  fb.innerHTML=html;
+  S.done[id]= ok?'ok':'no';
+  S.fb[id]={html:html, cls:k};
+  updateBar();
+}
+function checkFill(id){
+  const q=findQ(id), el=$(id+'-in'); if(!el||S.done[id]) return;
+  const v=el.value; if(!v.trim()) return;
+  S.ans[id]=v;
+  const ok = norm(v)===norm(q.answer) || (q.alts||[]).some(a=>norm(v)===norm(a));
+  el.disabled=true; $(id+'-b').disabled=true;
+  S.asked++; if(ok) S.right++;
+  mark(id, ok, ok ? `<b>Optimē!</b> ${q.note}`
+    : `Not the word. The text has <b><em>${q.answer}</em></b>. ${q.note}`);
+}
+function checkSpot(id, i){
+  const q=findQ(id); if(S.done[id]) return;
+  const ok = i===q.target;
+  S.pick[id]=i;
+  q.words.forEach((w,j)=>{ const b=$(`${id}-w${j}`); if(b) b.disabled=true; });
+  $(`${id}-w${i}`).classList.add(ok?'ok':'no');
+  if(!ok) $(`${id}-w${q.target}`).classList.add('ok');
+  S.asked++; if(ok) S.right++;
+  mark(id, ok, (ok?'<b>Optimē!</b> ':'<b>The word is marked green.</b> ')+q.note);
+}
+function checkPick(id, i){
+  const q=findQ(id); if(S.done[id]) return;
+  const ok = i===q.correct;
+  S.pick[id]=i;
+  q.opts.forEach((o,j)=>{ const b=$(`${id}-o${j}`); if(b) b.disabled=true; });
+  $(`${id}-o${i}`).classList.add(ok?'ok':'no');
+  if(!ok) $(`${id}-o${q.correct}`).classList.add('ok');
+  S.asked++; if(ok) S.right++;
+  mark(id, ok, ok ? `<b>Optimē!</b> ${q.ok||q.note}` : `${q.err||''} ${q.note||''}`);
+}
+function gateWrite(id, min){
+  const el=$(id+'-in'), b=$(id+'-b'), c=$(id+'-cnt');
+  S.ans[id]=el.value;
+  const n=el.value.trim().length;
+  b.disabled = n < min;
+  c.textContent = n<min ? `${n} / ${min} characters — write your own answer first` : 'ready';
+}
+function revealModel(id){
+  const q=findQ(id); if(S.done[id]) return;
+  $(id+'-in').disabled=true; $(id+'-b').disabled=true;
+  S.refl++;
+  const list=(q.look||[]).map((l,i)=>`<li><input type="checkbox" id="${id}-c${i}"> ${l}</li>`).join('');
+  mark(id, true, `<span class="mlabel">A model answer — yours does not have to match the words</span>${q.model}
+    ${list?`<div style="margin-top:9px;font-size:.78rem;font-weight:700">Tick what your answer already had:</div><ul class="checklist">${list}</ul>`:''}`, 'model');
+}
+function revealComp(id){
+  const q=findQ(id); if(S.done[id]) return;
+  $(id+'-in').disabled=true; $(id+'-b').disabled=true;
+  S.refl++;
+  mark(id, true, `<span class="mlabel">The answer</span>${q.model}
+    <div class="ev">${q.lat}</div>
+    <div style="margin-top:7px;font-size:.78rem">Did yours say the same thing? Different words are fine.</div>`, 'model');
+}
+function showHint(id){ $(id+'-h').classList.add('show'); }
+
+/* ═══ story navigation ═══ */
+function secDone(j){
+  const s=SECTIONS[j]; let all=true;
+  s.paras.forEach((p,pi)=>p.comp.forEach((q,qi)=>{ if(!S.done[qid(j,pi,qi)]) all=false; }));
+  (s.lf||[]).forEach((q,qi)=>{ if(!S.done[qid(j,'lf',qi)]) all=false; });
+  if(s.memoria) s.memoria.qs.forEach((q,qi)=>{ if(!S.done[qid(j,'m',qi)]) all=false; });
+  return all;
+}
+function secNav(cur){
+  return `<div class="secnav">
+    <button onclick="renderHome()" title="Home">⌂</button>
+    <button class="${cur==='intro'?'cur':''}" onclick="renderIntro(0)" title="The grammar, explained">Intro</button>
+    ${SECTIONS.map((x,j)=>`<button class="${j===cur?'cur':''}${secDone(j)?' ok':''}" onclick="renderSection(${j})" title="${x.title}">${j+1}</button>`).join('')}
+    <button class="${cur==='end'?'cur':''}" onclick="renderEnd()" title="Results">Fīnis</button>
+    <span class="sep">|</span>
+    <button onclick="renderPractice()" title="Practice only">🎯</button>
+  </div>`;
+}
+function partName(t){ const i=t.indexOf('—'); return i>=0? t.slice(i+1).trim() : t; }
+
+function renderIntro(i){
+  setMode('story');
+  const s=INTRO[i];
+  const last = i===INTRO.length-1;
+  pg().innerHTML = `
+  <div style="max-width:780px;margin:0 auto">
+    <div class="intro-dots">${INTRO.map((_,j)=>`<span class="${j===i?'on':''}"></span>`).join('')}</div>
+    <div class="card">
+      <div class="scene-label">🟨 ${s.title}</div>
+      <div class="how">${s.html}</div>
+    </div>
+    <div class="navbar">
+      ${secNav('intro')}
+      <div>
+        ${i>0?`<button class="btn ghost" onclick="renderIntro(${i-1})">◀ Back</button> `:''}
+        ${last?`<button class="btn" onclick="renderSection(0)">Begin the story ▶</button>`
+              :`<button class="btn" onclick="renderIntro(${i+1})">Next — ${INTRO[i+1].title} ▶</button>
+                 <button class="btn ghost" onclick="renderSection(0)">Skip ahead — straight to the story ▶</button>`}
+      </div>
+    </div>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+function renderSection(i){
+  setMode('story');
+  S.sec=i;
+  const s=SECTIONS[i];
+  const allTxt = s.paras.map(p=>p.html).join(' ') + (s.memoria?s.memoria.lat:'');
+  const parts = s.paras.map((p,pi)=>`
+    ${p.html}
+    ${p.glosses && p.glosses.length ? `<div class="glosses">${p.glosses.map(([k,v])=>`<b>${k}</b> = ${v}`).join(' &nbsp;|&nbsp; ')}</div>`:''}
+    <div class="qb-h">Comprehension — paragraph ${pi+1}</div>
+    ${p.comp.map((q,qi)=>renderQ(q, qid(i,pi,qi), (pi*4)+qi+1)).join('')}
+  `).join('');
+  const lf = (s.lf&&s.lf.length) ? `<div class="qb-h lf">${META.lfLabel}</div>
+    ${s.lf.map((q,qi)=>renderQ(q, qid(i,'lf',qi), 'L'+(qi+1))).join('')}` : '';
+  const mem = s.memoria ? `
+    <div class="memoria"><h4>✦ Memoria</h4>
+      ${s.memoria.prev?`<p class="mem-prev">${s.memoria.prev}</p>`:''}
+      <p>${s.memoria.lat}</p>
+      <p class="mem-eng">${s.memoria.eng}</p>
+      ${s.memoria.glosses && s.memoria.glosses.length ? `<div class="glosses" style="margin-top:10px">${s.memoria.glosses.map(([k,v])=>`<b>${k}</b> = ${v}`).join(' &nbsp;|&nbsp; ')}</div>`:''}</div>
+    <div class="qb-h lf">Memoria — the fragments</div>
+    ${s.memoria.qs.map((q,qi)=>renderQ(q, qid(i,'m',qi), 'M'+(qi+1))).join('')}` : '';
+  pg().innerHTML = `
+  <div class="layout">
+    <div class="vocab-col">${vocabBar(allTxt)}</div>
+    <div>
+      <div class="card">
+        <div class="scene-label">📖 ${s.title}</div>
+        ${parts}
+        ${lf}
+        ${mem}
+      </div>
+      <div class="navbar">
+        ${secNav(i)}
+        <div>
+          ${i>0?`<button class="btn ghost" onclick="renderSection(${i-1})">◀ Back</button> `:`<button class="btn ghost" onclick="renderIntro(0)">◀ Intro</button> `}
+          ${i<SECTIONS.length-1?`<button class="btn" onclick="renderSection(${i+1})">Next — ${partName(SECTIONS[i+1].title)} ▶</button>`
+            :`<button class="btn" onclick="renderEnd()">Fīnis ▶</button>`}
+        </div>
+      </div>
+    </div>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+function seriesList(){
+  return `<ul class="serieslist">${SERIES.map(e=>`<li class="${e.r===META.roman?'cur':''}">
+    <span class="n">${e.r}</span><a href="${e.file}">${e.t}</a><span class="g">${e.g}</span></li>`).join('')}</ul>`;
+}
+
+function renderHome(){
+  setMode('home');
+  pg().innerHTML=`<div class="home">
+    <h2>Memoria Lūciae · ${META.roman}</h2>
+    <div class="sub">${META.title} · ${META.sub}</div>
+    ${META.previously?`<div class="home-card"><div class="scene-label">Previously</div><div class="prev">${META.previously}</div></div>`:''}
+    <div class="home-grid">
+      <div class="home-card">
+        <div class="hc-icon">📖</div>
+        <h3>Read the story</h3>
+        <div class="hc-latin">Lege fābulam</div>
+        <p>${META.blurb}</p>
+        <button class="btn" onclick="renderIntro(0)">Begin with the grammar →</button>
+        <div class="jump">Jump to:
+          <button onclick="renderSection(0)" title="Skip the grammar intro">Skip ahead — story ▶</button>
+          ${SECTIONS.map((s,j)=>`<button onclick="renderSection(${j})" title="${s.title}">Part ${j+1}</button>`).join('')}
+        </div>
+      </div>
+      <div class="home-card">
+        <div class="hc-icon">🎯</div>
+        <h3>Practice only</h3>
+        <div class="hc-latin">${META.practiceTitle}</div>
+        <p>${META.practiceBlurb} No story needed — use it before you read, after, or on its own.</p>
+        <button class="btn" onclick="renderPractice()">Start practicing →</button>
+      </div>
+    </div>
+    <div class="home-card">
+      <div class="scene-label">The series — one story, five episodes</div>
+      ${seriesList()}
+    </div>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+function renderEnd(){
+  setMode('story');
+  const pct = autoTotal? Math.round(S.right/autoTotal*100):0;
+  pg().innerHTML=`<div class="home">
+    <h2>Fīnis — ${META.roman} · ${META.title}</h2>
+    <div class="sub">${META.endSub}</div>
+    <div class="home-card">
+      <div class="how">
+        <p style="margin-top:0"><b>Checked answers:</b> ${S.right} of ${autoTotal} right (${pct}%)<br>
+        <b>Written answers:</b> ${S.refl} of ${S.reflTotal} compared with a model</p>
+        ${META.endHtml}
+      </div>
+      <div style="text-align:center;margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn" onclick="doPrint()">🖨 Print my work</button>
+        <button class="btn ghost" onclick="renderPractice()">🎯 Practice</button>
+        <button class="btn ghost" onclick="renderSection(0)">Read again</button>
+        ${NEXT?`<a class="btn" style="text-decoration:none" href="${NEXT.file}">Next episode — ${NEXT.r} · ${NEXT.t} ▶</a>`:''}
+      </div>
+    </div>
+    <div style="max-width:760px;margin:0 auto">${secNav('end')}</div>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+/* ═══ practice only ═══ */
+function renderPractice(){
+  setMode('practice');
+  const cats=DRILL.cats;
+  pg().innerHTML=`
+  <div class="pr-head"><h2>${META.practiceTitle}</h2>
+    <p>${META.practiceBlurb}</p></div>
+  <div class="pr-bar">
+    ${Object.entries(cats).map(([k,c])=>`<button class="cat-btn ${S.pr.cats.has(k)?'':'off'}" id="cat-${k}" style="color:${c.color};border-color:${c.color}" onclick="toggleCat('${k}')">${c.label}</button>`).join('')}
+    <span class="spacer" style="flex:1"></span>
+    <button class="ref-tog" onclick="toggleRef(this)">▶ Reference chart</button>
+    <button class="btn" onclick="newSet()">↺ New 5</button>
+  </div>
+  <div id="ref-body">${DRILL.ref}</div>
+  <div class="pr-wrap" id="pr-cards"></div>
+  <div class="pr-wrap" style="text-align:center;margin-top:8px">
+    <button class="btn" onclick="newSet()">↺ New 5</button>
+    <button class="btn ghost" onclick="renderHome()">⌂ Home</button>
+    <button class="btn ghost" onclick="renderSection(S.sec||0)">📖 Go to the story</button>
+  </div>`;
+  newSet();
+  window.scrollTo(0,0);
+}
+function toggleCat(k){
+  if(S.pr.cats.has(k)){ if(S.pr.cats.size===1) return; S.pr.cats.delete(k); } else S.pr.cats.add(k);
+  $('cat-'+k).classList.toggle('off', !S.pr.cats.has(k));
+  newSet();
+}
+function toggleRef(b){
+  const r=$('ref-body'); r.classList.toggle('open');
+  b.textContent=(r.classList.contains('open')?'▼':'▶')+' Reference chart';
+}
+let DRAWN=[];
+function newSet(){
+  const pool=DRILL.items.map((q,i)=>i).filter(i=>S.pr.cats.has(DRILL.items[i].cat));
+  DRAWN=shuffle(pool).slice(0,5).map(i=>{
+    const q=DRILL.items[i], idxs=q.opts.map((_,j)=>j), order=DRILL.cats[q.cat].fixed?idxs:shuffle(idxs);
+    return {q, order, ci:order.indexOf(q.co), done:false};
+  });
+  $('pr-cards').innerHTML = DRAWN.map((d,idx)=>{
+    const c=DRILL.cats[d.q.cat];
+    return `<div class="pcard">
+      <div class="pstrip" style="background:${c.color}"></div>
+      <div class="pnum"><span>Q${idx+1}</span><span class="plabel" style="color:${c.color};border:1px solid ${c.color}">${c.label}</span></div>
+      <div class="ps">${d.q.s}</div>
+      <div class="pq">${d.q.q}</div>
+      <div class="pmc">${d.order.map((oi,j)=>`<button class="opt" id="pa${idx}-${j}" onclick="prAnswer(${idx},${j})">${d.q.opts[oi]}</button>`).join('')}</div>
+      <div class="fb" id="pf${idx}"></div>
+    </div>`;}).join('');
+  updateBar();
+}
+function prAnswer(idx,j){
+  const d=DRAWN[idx]; if(d.done) return; d.done=true;
+  const ok = j===d.ci;
+  d.q.opts.forEach((_,k)=>{ const b=$(`pa${idx}-${k}`); b.disabled=true;
+    if(k===d.ci) b.classList.add('ok'); else if(k===j) b.classList.add('no'); });
+  S.pr.total++; if(ok) S.pr.score++;
+  const fb=$('pf'+idx); fb.className='fb show '+(ok?'good':'bad');
+  fb.innerHTML=(ok?'<b>Optimē!</b> ':'<b>Not quite.</b> ')+d.q.note;
+  updateBar();
+}
+
+/* ═══ print ═══ */
+function buildPrint(){
+  const strip = h => { const d=document.createElement('div'); d.innerHTML=h; return d.textContent.replace(/\s+/g,' ').trim(); };
+  let out = `<p class="pw-h">Memoria Lūciae — ${META.roman} · ${META.title}</p>
+    <p class="pw-sub">${META.printSub}<br>
+    Name: ____________________ &nbsp;·&nbsp; Checked: ${S.right}/${autoTotal} right &nbsp;·&nbsp; Written: ${S.refl}/${S.reflTotal}</p>`;
+  SECTIONS.forEach((s,si)=>{
+    out += `<p class="pw-sec">${s.title}</p>`;
+    s.paras.forEach((p,pi)=>{
+      out += `<p class="pw-para">${strip(p.html)}</p>`;
+      out += `<p class="pw-qh">Comprehension — paragraph ${pi+1}</p>`;
+      p.comp.forEach((q,qi)=> out += printQ(q, qid(si,pi,qi), (pi*4)+qi+1) );
+    });
+    if(s.lf && s.lf.length){
+      out += `<p class="pw-qh">${META.lfLabel}</p>`;
+      s.lf.forEach((q,qi)=> out += printQ(q, qid(si,'lf',qi), 'L'+(qi+1)) );
+    }
+    if(s.memoria){
+      out += `<div class="pw-mem">${strip(s.memoria.lat)}<br><span style="font-style:normal;font-size:8.5pt">${s.memoria.eng}</span></div>`;
+      s.memoria.qs.forEach((q,qi)=> out += printQ(q, qid(si,'m',qi), 'M'+(qi+1)) );
+    }
+  });
+  return out;
+}
+function printQ(q,id,n){
+  const strip = h => { const d=document.createElement('div'); d.innerHTML=h; return d.textContent.trim(); };
+  let mine='', model='';
+  if(q.k==='comp'){ mine = S.ans[id]||'(not answered)'; model = q.model+'   [ '+strip(q.lat)+' ]'; }
+  else if(q.k==='write'){ mine = S.ans[id]||'(not answered)'; model = q.model; }
+  else if(q.k==='fill'){ mine = S.ans[id]||'(not answered)'; model = q.answer+' — '+strip(q.note); }
+  else if(q.k==='spot'){ mine = S.done[id]==='ok'?'correct':S.done[id]==='no'?'incorrect':'(not answered)'; model = q.words[q.target]+' — '+strip(q.note); }
+  else { mine = S.done[id]==='ok'?'correct':S.done[id]==='no'?'incorrect':'(not answered)'; model = strip(q.opts[q.correct]); }
+  return `<div class="pw-q"><div class="pw-qt">${n?n+'. ':''}${strip(q.q)}</div>
+    <div class="pw-mine">${mine}</div>
+    <div class="pw-model">${model}</div></div>`;
+}
+function doPrint(){ $('print-body').innerHTML = buildPrint(); window.print(); }
+
+/* deep links: #practice, #intro, #part2 … */
+(function(){
+  const h=location.hash.slice(1);
+  if(h==='practice') renderPractice();
+  else if(h==='intro') renderIntro(0);
+  else if(/^part\d+$/.test(h)) renderSection(Math.min(SECTIONS.length-1, Math.max(0, +h.slice(4)-1)));
+  else renderHome();
+})();
+</script>
+</body></html>
