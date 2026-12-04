@@ -1,0 +1,969 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memoria Lūciae — III · Manus (Ablative Absolute)</title>
+<style>
+*{box-sizing:border-box;}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f5f0e8;color:#2c1a0e;line-height:1.6;}
+#topbar{position:sticky;top:0;z-index:20;background:#2c1a0e;color:#f5f0e8;display:flex;align-items:center;gap:12px;padding:9px 18px;flex-wrap:wrap;}
+#topbar h1{font-size:1rem;margin:0;letter-spacing:.02em;cursor:pointer;}
+.badge{background:#5d4429;border-radius:20px;padding:3px 12px;font-size:.72rem;}
+.spacer{flex:1;}
+.tb-btn{background:none;border:1px solid #8a6f52;color:#f5f0e8;border-radius:6px;padding:5px 11px;font-size:.75rem;cursor:pointer;font-family:inherit;}
+.tb-btn:hover{background:#4a2d15;}
+.tb-btn.on{background:#c9920a;border-color:#c9920a;color:#2c1a0e;}
+#score{font-size:.76rem;color:#e0cdb0;}
+#progwrap{height:4px;background:#4a2d15;width:100%;}
+#prog{height:100%;background:#c9920a;width:0;transition:width .3s;}
+.series{display:flex;gap:4px;align-items:center;font-size:.72rem;}
+.series a{color:#e0cdb0;text-decoration:none;border:1px solid #5d4429;border-radius:5px;padding:2px 8px;}
+.series a:hover{background:#4a2d15;}
+.series a.cur{background:#f5f0e8;color:#2c1a0e;border-color:#f5f0e8;font-weight:700;}
+.series .lbl{color:#a58a63;margin-right:2px;}
+
+#page{max-width:1180px;margin:0 auto;padding:22px 20px 70px;}
+.layout{display:grid;grid-template-columns:225px 1fr;gap:26px;align-items:start;}
+@media(max-width:860px){.layout{grid-template-columns:1fr;}.vocab-col{order:2;}}
+
+.vocab-bar{background:#f0e8d8;border:1px solid #c8a97e;border-radius:9px;padding:13px;position:sticky;top:64px;}
+.vocab-bar h4{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:#7a5c3a;margin:0 0 9px;}
+.vb-row{margin-bottom:7px;font-size:.79rem;line-height:1.35;}
+.vb-lat{font-weight:700;font-style:italic;}
+.vb-def{color:#6b5236;font-size:.75rem;}
+.vt-n{background:#c9920a;color:#fff;border-radius:3px;padding:0 5px;font-size:.6rem;margin-left:4px;vertical-align:1px;}
+.vb-note{font-size:.67rem;color:#9a7b55;font-style:italic;margin-top:9px;border-top:1px solid #d9c4a3;padding-top:7px;}
+
+.card{background:#fffdf7;border:1px solid #c8a97e;border-radius:11px;padding:20px 24px;margin-bottom:18px;}
+.scene-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.11em;color:#7a5c3a;margin-bottom:12px;font-weight:700;}
+p.latin{font-size:1.09rem;line-height:1.95;margin:0 0 14px;}
+.sp{color:#6a4a8a;font-style:italic;}
+.pt{border-bottom:2px dotted #c9920a;}
+.letter{background:#fbf6ea;border:1px dashed #b89a6e;border-radius:8px;padding:10px 16px;margin:0 0 14px;}
+.letter p.latin{margin:0;}
+.glosses{background:#f6efe2;border-left:3px solid #c8a97e;padding:9px 13px;font-size:.81rem;margin-bottom:8px;border-radius:0 6px 6px 0;}
+
+.memoria{background:#efe9f4;border:1px solid #b4a2c8;border-left:5px solid #6a4a8a;border-radius:0 9px 9px 0;padding:15px 20px;margin:20px 0;}
+.memoria h4{margin:0 0 8px;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:#6a4a8a;}
+.memoria p{margin:0;font-size:1.06rem;line-height:1.9;font-style:italic;color:#3b2a52;}
+.mem-eng{font-size:.79rem;color:#6a5a80;margin-top:9px!important;font-style:normal!important;}
+.mem-prev{font-size:.8rem;color:#6a5a80;border-bottom:1px solid #d5c9e2;padding-bottom:8px;margin-bottom:10px!important;}
+
+.qblock{margin-top:6px;}
+.qb-h{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:#7a5c3a;font-weight:700;margin:20px 0 10px;border-top:1px solid #e0cdb0;padding-top:13px;}
+.q{background:#fff;border:1px solid #d9c4a3;border-radius:9px;padding:13px 16px;margin-bottom:11px;}
+.q.done{border-color:#7fa06a;background:#fbfdf9;}
+.q.miss{border-color:#c98a8a;}
+.q-num{font-size:.67rem;font-weight:700;color:#a58a63;text-transform:uppercase;letter-spacing:.07em;}
+.q-text{font-size:.93rem;margin:5px 0 10px;}
+.q-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+input.ans{flex:1;min-width:170px;padding:8px 11px;border:1.5px solid #c8a97e;border-radius:6px;font-family:inherit;font-size:.95rem;font-style:italic;background:#fffdf7;}
+textarea.ans{width:100%;padding:9px 11px;border:1.5px solid #c8a97e;border-radius:6px;font-family:inherit;font-size:.9rem;resize:vertical;background:#fffdf7;}
+.btn{background:#7a5c3a;color:#f5f0e8;border:none;border-radius:6px;padding:8px 15px;font-size:.79rem;cursor:pointer;font-family:inherit;}
+.btn:hover{background:#5d4429;}
+.btn.ghost{background:#fff;color:#7a5c3a;border:1.5px solid #c8a97e;}
+.btn.ghost:hover{background:#f0e8d8;}
+.btn:disabled{opacity:.5;cursor:default;}
+.opt{display:block;width:100%;text-align:left;background:#fffdf7;border:1.5px solid #c8a97e;border-radius:7px;padding:9px 13px;margin-bottom:6px;font-family:inherit;font-size:.9rem;cursor:pointer;color:inherit;}
+.opt:hover:not(:disabled){background:#f0e0c0;}
+.opt.ok{background:#d9edcf;border-color:#5f8a48;}
+.opt.no{background:#f6d9d9;border-color:#b45c5c;}
+.chip{background:#fffdf7;border:1.5px solid #c8a97e;border-radius:6px;padding:6px 14px;font-family:inherit;font-size:.88rem;font-style:italic;cursor:pointer;color:inherit;}
+.chip:hover:not(:disabled){background:#f0e0c0;}
+.chip.ok{background:#d9edcf;border-color:#5f8a48;}
+.chip.no{background:#f6d9d9;border-color:#b45c5c;}
+.fb{font-size:.83rem;margin-top:9px;padding:9px 12px;border-radius:6px;display:none;line-height:1.55;}
+.fb.show{display:block;}
+.fb.good{background:#e9f4e3;color:#2d4a1e;}
+.fb.bad{background:#f9e7e7;color:#6d2020;}
+.fb.model{background:#f2edf7;color:#3b2a52;border-left:3px solid #6a4a8a;}
+.fb .mlabel{font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px;}
+.checklist{margin:9px 0 0;padding:0;list-style:none;}
+.checklist li{font-size:.82rem;margin-bottom:4px;}
+.checklist input{margin-right:7px;}
+.ev{margin-top:8px;font-style:italic;font-size:.88rem;color:#3b2a52;border-left:3px solid #b4a2c8;padding-left:10px;}
+.qb-h.lf{color:#6a4a8a;border-top-color:#b4a2c8;}
+.hintline{font-size:.78rem;color:#8a6f52;font-style:italic;margin-top:8px;display:none;}
+.hintline.show{display:block;}
+
+.navbar{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:22px;flex-wrap:wrap;}
+.secnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.secnav button{background:#fff;border:1.5px solid #c8a97e;color:#7a5c3a;border-radius:6px;padding:6px 12px;font-size:.76rem;cursor:pointer;font-family:inherit;}
+.secnav button.cur{background:#2c1a0e;color:#f5f0e8;border-color:#2c1a0e;}
+.secnav button.ok{border-color:#7fa06a;}
+.secnav .sep{color:#c8a97e;font-size:.8rem;}
+
+.home h2{font-size:1.9rem;margin:0 0 6px;text-align:center;}
+.home .sub{text-align:center;color:#7a5c3a;font-style:italic;margin-bottom:22px;}
+.home-card{background:#fffdf7;border:1px solid #c8a97e;border-radius:11px;padding:22px 24px;max-width:760px;margin:0 auto 18px;}
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:0 auto 18px;}
+@media(max-width:700px){.home-grid{grid-template-columns:1fr;}}
+.home-grid .home-card{margin:0;display:flex;flex-direction:column;}
+.hc-icon{font-size:1.6rem;}
+.home-grid h3{margin:6px 0 2px;font-size:1.15rem;}
+.hc-latin{font-style:italic;color:#7a5c3a;font-size:.85rem;margin-bottom:8px;}
+.home-grid p{font-size:.86rem;line-height:1.6;flex:1;margin:0 0 14px;}
+.jump{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.78rem;color:#7a5c3a;margin-top:10px;}
+.jump button{background:#fff;border:1.5px solid #c8a97e;color:#7a5c3a;border-radius:6px;padding:4px 10px;font-size:.74rem;cursor:pointer;font-family:inherit;}
+.jump button:hover{background:#f0e8d8;}
+.how{font-size:.88rem;line-height:1.75;}
+.how b{color:#2c1a0e;}
+.ex-sent{background:#fff8e6;border-left:3px solid #c9920a;padding:10px 14px;margin:11px 0;border-radius:0 6px 6px 0;font-size:.95rem;}
+.ex-sent .eng{display:block;color:#6b5236;font-size:.8rem;font-style:normal;margin-top:5px;}
+table.vt{width:100%;border-collapse:collapse;margin:12px 0;font-size:.85rem;}
+table.vt th,table.vt td{border:1px solid #c8a97e;padding:6px 10px;text-align:left;vertical-align:top;}
+table.vt th{background:#f0e8d8;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;}
+.serieslist{list-style:none;padding:0;margin:8px 0 0;}
+.serieslist li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dotted #d9c4a3;font-size:.86rem;}
+.serieslist li:last-child{border-bottom:none;}
+.serieslist .n{font-weight:700;width:28px;color:#7a5c3a;}
+.serieslist a{color:#2c1a0e;font-weight:700;}
+.serieslist .g{color:#7a5c3a;font-size:.8rem;margin-left:auto;text-align:right;}
+.serieslist li.cur{background:#f6efe2;border-radius:6px;padding-left:6px;}
+.prev{font-size:.86rem;line-height:1.7;color:#4a3420;}
+.intro-dots{display:flex;gap:5px;justify-content:center;margin-bottom:12px;}
+.intro-dots span{width:9px;height:9px;border-radius:50%;background:#e0cdb0;}
+.intro-dots span.on{background:#7a5c3a;}
+
+/* practice */
+.pr-head{text-align:center;margin-bottom:12px;}
+.pr-head h2{margin:0 0 4px;font-size:1.6rem;}
+.pr-head p{margin:0;color:#7a5c3a;font-size:.88rem;}
+.pr-bar{max-width:860px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.cat-btn{border:2px solid;border-radius:6px;padding:4px 11px;font-size:.78rem;cursor:pointer;font-family:inherit;font-weight:700;background:#fff;}
+.cat-btn.off{opacity:.35;}
+.pr-wrap{max-width:860px;margin:0 auto;}
+.pcard{background:#fff;border:1.5px solid #c8a97e;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.pstrip{height:5px;}
+.pnum{padding:6px 14px 0;font-size:.68rem;font-weight:700;color:#a58a63;display:flex;justify-content:space-between;}
+.plabel{font-size:.68rem;font-weight:700;padding:1px 8px;border-radius:8px;}
+.ps{padding:10px 14px 8px;font-size:1.02rem;line-height:1.9;font-style:italic;border-bottom:1px solid #eee3cf;}
+.ps .tgt{background:#fff3d0;border-bottom:2.5px solid #c9920a;border-radius:2px;padding:0 2px;font-style:normal;font-weight:700;}
+.pq{padding:9px 14px 3px;font-size:.88rem;font-weight:700;}
+.pmc{padding:4px 14px 12px;display:flex;flex-direction:column;gap:5px;}
+.pmc .opt{margin:0;}
+.pcard .fb{margin:0 14px 12px;}
+.ref-tog{background:none;border:1.5px solid #c8a97e;border-radius:6px;padding:5px 12px;font-size:.8rem;cursor:pointer;font-family:inherit;color:#7a5c3a;}
+#ref-body{display:none;background:#fffdf7;border:1px solid #c8a97e;border-radius:10px;padding:12px 16px;margin:0 auto 14px;max-width:860px;}
+#ref-body.open{display:block;}
+
+#print-body{display:none;}
+@media print{
+  #topbar,#progwrap,#page{display:none!important;}
+  #print-body{display:block!important;font-family:Arial,sans-serif;font-size:9.5pt;color:#000;}
+  .pw-h{font-size:13pt;font-weight:bold;margin-bottom:3pt;}
+  .pw-sub{font-size:8.5pt;color:#333;margin-bottom:10pt;}
+  .pw-sec{font-size:10.5pt;font-weight:bold;margin:12pt 0 4pt;border-bottom:1pt solid #000;}
+  .pw-para{font-size:9.5pt;line-height:1.5;margin-bottom:5pt;text-align:justify;}
+  .pw-q{margin-bottom:7pt;page-break-inside:avoid;}
+  .pw-qt{font-size:9pt;font-weight:bold;}
+  .pw-mine{font-size:9pt;font-style:italic;border-bottom:.5pt solid #999;padding:2pt 0;}
+  .pw-model{font-size:8.5pt;color:#333;padding-left:10pt;border-left:2pt solid #999;margin-top:2pt;}
+  .pw-qh{font-size:8.5pt;font-weight:bold;text-transform:uppercase;letter-spacing:.06em;margin:8pt 0 3pt;}
+  .pw-mem{border:1.5pt solid #000;padding:7pt;margin:8pt 0;font-style:italic;}
+}
+</style></head><body>
+
+<div id="topbar">
+  <h1 onclick="renderHome()" title="Home">Memoria Lūciae · III</h1>
+  <span class="badge">Ablative absolute — PAP, PPP, FAP</span>
+  <span class="series" id="series"></span>
+  <span class="spacer"></span>
+  <span id="score"></span>
+  <button class="tb-btn" id="tb-home" onclick="renderHome()">⌂ Home</button>
+  <button class="tb-btn" id="tb-story" onclick="renderSection(S.sec||0)">📖 Story</button>
+  <button class="tb-btn" id="tb-prac" onclick="renderPractice()">🎯 Practice</button>
+  <button class="tb-btn" onclick="doPrint()">🖨 Print my work</button>
+</div>
+<div id="progwrap"><div id="prog"></div></div>
+
+<div id="page"></div>
+<div id="print-body"></div>
+
+<script>
+/* ═══ helpers ═══ */
+const $ = id => document.getElementById(id);
+const pg = () => $('page');
+const pt = t => `<span class="pt">${t}</span>`;          /* target-grammar highlight */
+const sp = t => `<span class="sp">${t}</span>`;          /* speech */
+const tg = t => `<span class="tgt">${t}</span>`;         /* practice target */
+const norm = s => s.toLowerCase().trim()
+  .replace(/[āăá]/g,'a').replace(/[ēĕé]/g,'e').replace(/[īĭí]/g,'i')
+  .replace(/[ōŏó]/g,'o').replace(/[ūŭú]/g,'u').replace(/[^a-z ]/g,'').replace(/\s+/g,' ');
+const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+/* ═══ the whole series — one line ═══ */
+const SERIES = [
+  {r:'I',   file:'memoria_luciae_1_participles.html', t:'In Portū',     g:'Participles — PAP, PPP, FAP'},
+  {r:'II',  file:'memoria_luciae_2_cum.html',         t:'Epistula',     g:'cum clauses — imperfect & pluperfect subjunctive'},
+  {r:'III', file:'memoria_luciae_3_ablabs.html',      t:'Manus',        g:'Ablative absolute — PAP, PPP, FAP'},
+  {r:'IV',  file:'memoria_luciae_4_indirect.html',    t:'Nēmō Crēdit',  g:'Indirect statement — every infinitive'},
+  {r:'V',   file:'memoria_luciae_5_subjunctive.html', t:'Vērum',        g:'The subjunctive — main and dependent clauses'},
+];
+
+/* ═══ episode content ═══ */
+// TITLE: Memoria Lūciae — III · Manus (Ablative Absolute)
+// ROMAN: III
+// BADGE: Ablative absolute — PAP, PPP, FAP
+// FILE: memoria_luciae_3_ablabs.html
+const META = {
+  roman:'III', title:'Manus', sub:'the ablative absolute — with PAP, PPP and FAP',
+  vtag:'ABL', vtagNote:'today’s grammar: the ablative absolute',
+  lfLabel:'Language focus — ablative absolutes',
+  blurb:`Lucia and Claudia cross the sea to Italy. At Priscus’s house there is a girl Lucia has not seen since Pompeii —
+    and at dinner, a man called Publius picks up a cup. Three short parts. The new grammar is the
+    <b>ablative absolute</b>: a noun and a participle, both ablative, that set the scene for the main sentence.`,
+  previously:`A letter from Metella reached Tarraco: Grumio has met a Pompeian survivor called <b>Publius</b>, who looks after a
+    girl from Lucia’s street. The name brought back the memory in sentences: <em>cum vir pōculum tenēret, manus eius tremēbat.
+    cum pōculum cecidisset, puella rīsit.</em> Claudia decided they would sail — together.
+    <a href="memoria_luciae_2_cum.html">Read Episode II</a>`,
+  practiceTitle:'Absolūta Exercē',
+  practiceBlurb:'Three drills on the ablative absolute: which participle is it, is it really absolute, and the best translation.',
+  endSub:'The hand did not shake. The cup did not fall.',
+  endHtml:`<p>Ablative absolutes to carry forward —
+      <b>PPP</b> (already done): <em>omnibus parātīs, Ītaliā vīsā, nāve relictā, iānuā apertā, hospitibus salūtātīs, patre āmissō, cēnā parātā, pōculō exhaustō</em> ·
+      <b>PAP</b> (going on): <em>ventō flante, Claudiā dormiente, sōle occidente, puellā surgente, monte ārdente, Prīscō nārrante, Pūbliō intrante, servō ferente</em> ·
+      <b>FAP</b> (about to): <em>nāve discessūrā, Pūbliō bibitūrō</em>.</p>
+      <p>Lucia knows. Nobody else does. In Episode IV she says it out loud — and finds out what everyone else says back.</p>`,
+  printSub:'Ablative absolute (PAP / PPP / FAP) · vocabulary from Stages 1–22',
+};
+
+const INTRO = [
+{ title:'What an ablative absolute is', html:`
+  <p>An <b>ablative absolute</b> is a noun and a participle, both in the <b>ablative</b>, that sit apart from the rest of
+  the sentence. They are not the subject, not the object — “absolute” means <i>cut loose</i>. They set the scene.</p>
+  <div class="ex-sent"><em><b>nāve parātā</b>, Lūcia discessit.</em>
+    <span class="eng">literally: <b>with the ship having been prepared</b>, Lucia left → <b>when the ship was ready</b>, Lucia left.</span></div>
+  <p>Bracket the pair, translate the main sentence, then turn the bracket into an English clause beginning with
+  <b>when</b>, <b>after</b>, <b>while</b>, <b>since</b> or <b>as</b> — whichever makes sense.</p>
+  <p>You already met this idea in Episode II: <em>cum nāvis parāta esset</em> and <em>nāve parātā</em> say nearly the same
+  thing. The ablative absolute just does it in two words.</p>`},
+{ title:'Three participles, three timings', html:`
+  <table class="vt"><tr><th>Participle</th><th>Ablative endings</th><th>Timing</th><th>Example</th></tr>
+    <tr><td><b>PPP</b></td><td>-ō, -ā · plural -īs</td><td>already done, <b>before</b> the main verb</td><td><em>iānuā apertā</em> — the door having been opened → when the door had been opened</td></tr>
+    <tr><td><b>PAP</b></td><td>-nte · plural -ntibus</td><td>going on, <b>at the same time</b></td><td><em>ventō flante</em> — with the wind blowing → while the wind blew</td></tr>
+    <tr><td><b>FAP</b></td><td>-ūrō, -ūrā · plural -ūrīs</td><td>about to happen, <b>after</b> the main verb</td><td><em>nāve discessūrā</em> — the ship being about to leave → as the ship was about to leave</td></tr></table>
+  <p>The FAP is the rarest of the three. Roman writers did not use it often, so you will see it only twice in this
+  episode — but you should be able to recognise the <em>-ūr-</em> block when it turns up.</p>`},
+{ title:'Spotting it — and the decoys', html:`
+  <p>A real ablative absolute has <b>three</b> signs: a noun in the ablative, a participle in the ablative agreeing with it,
+  and no job in the main sentence (no preposition in front, not the subject or object).</p>
+  <div class="ex-sent"><em><b>Claudiā dormiente</b>, Lūcia sōla stābat.</em>
+    <span class="eng">✓ absolute: Claudia sleeping is the background; Lucia is the subject.</span></div>
+  <div class="ex-sent"><em>Lūcia, mare <b>spectāns</b>, stābat.</em>
+    <span class="eng">✗ not absolute: spectāns is nominative — it belongs to Lūcia, the subject.</span></div>
+  <div class="ex-sent"><em>Lūcia <b>in portū</b> stābat.</em>
+    <span class="eng">✗ not absolute: an ablative with a preposition and no participle.</span></div>
+  <p>Watch for the ablative participle endings <em>-nte, -ntibus, -ātā, -ītīs, -ūrō</em>. If there is no participle,
+  it is just an ordinary ablative.</p>`},
+{ title:'How this reader works', html:`
+  <p>Three parts, two paragraphs each. Ablative absolutes are underlined with a dotted line.
+  <b>Comprehension</b> questions come under every paragraph; <b>Language focus</b> follows each part.</p>
+  <p>The <b>Memoria</b> comes back in Part III — this time in ablative absolutes, and with one detail Lucia did not
+  have before. Use the numbered buttons to jump between parts, and <b>🎯 Practice</b> for extra drills.</p>`},
+];
+
+const VB = [
+  ['nāvis, nāvis','ship',0,'nāv'],
+  ['mox','soon',0,'mox'],
+  ['festīnō, -āre','hurry',0,'festīn'],
+  ['parō, -āre → parātus','prepare → prepared',0,'parāt'],
+  ['ventus, -ī *','wind',0,'vent'],
+  ['flō, flāre *','blow',0,'flant'],
+  ['mare, maris','sea',0,'mare|marī'],
+  ['dormiō, -īre','sleep',0,'dormi'],
+  ['sēcum','with herself; to herself',0,'sēcum'],
+  ['videō → vīsus','see → seen',0,'vīsā'],
+  ['relinquō → relictus','leave → left behind',0,'relict'],
+  ['sōl, sōlis','sun',0,'sōle'],
+  ['occidō, -ere *','set (of the sun)',0,'occident'],
+  ['aperiō → apertus','open → opened',0,'apert'],
+  ['salūtō, -āre','greet',0,'salūt'],
+  ['quam magna!','how big!',0,'quam magna'],
+  ['Iūlia, -ae','a girl from Lucia’s street in Pompeii',0,'Iūli'],
+  ['surgō, -ere','get up',0,'surgent'],
+  ['fugiō, -ere, fūgī','run away, escape',0,'fūg'],
+  ['āmittō → āmissus','lose → lost',0,'āmiss'],
+  ['servō, -āre','save',0,'servāv'],
+  ['triclīnium, -ī','dining room',0,'triclīni'],
+  ['conveniō, -īre, convēnī','come together, gather',0,'convēn'],
+  ['benignē *','kindly',0,'benignē'],
+  ['bibō → bibitūrus','drink → about to drink',0,'bibitūr|bib'],
+  ['exhauriō → exhaustus *','drain → drained',0,'exhaust'],
+  ['poscō, -ere, poposcī','demand, ask for',0,'poposc'],
+  ['sciō, -īre','know',0,'sciēbat'],
+  ['noun + participle (abl.)','the ablative absolute',1,'ātā|ātīs|ātō|ente|antibus|ūrā|ūrō|ītīs|ssō|ssā|tō |tā '],
+];
+
+const SECTIONS = [
+{
+  title:'Pars I — Trāns Mare',
+  paras:[
+    { html:`<p class="latin">
+        ${pt('nāve mox discessūrā')}, Claudia et Lūcia ad portum festīnāvērunt*.
+        ${pt('omnibus parātīs')}, nāvis Tarracōne discessit. ${pt('ventō* flante*')}, celeriter per mare* contendēbat.
+        ${pt('Claudiā dormiente')}, Lūcia in nāve sōla stābat, mare spectāns.
+        ${sp('“quid Pūblius dīcet?”')} sēcum cōgitābat.
+      </p>`,
+      glosses:[['festīnāvērunt*','hurried'],['mare*','sea'],['ventō*','wind (ventus)'],['flante*','blowing (flō, flāre)']],
+      comp:[
+        {k:'comp', q:'Why did Claudia and Lucia hurry to the harbour?', min:10,
+         model:'Because the ship was about to leave.', lat:'nāve mox discessūrā, Claudia et Lūcia ad portum festīnāvērunt'},
+        {k:'comp', q:'When did the ship leave Tarraco?', min:8,
+         model:'When everything had been prepared.', lat:'omnibus parātīs, nāvis Tarracōne discessit'},
+        {k:'comp', q:'How did the ship travel, and why?', min:10,
+         model:'Quickly, because the wind was blowing.', lat:'ventō flante, celeriter per mare contendēbat'},
+        {k:'comp', q:'What was Lucia doing while Claudia slept, and what was she wondering?', min:15,
+         model:'Standing alone on the ship, watching the sea. She was wondering what Publius would say.',
+         lat:'Claudiā dormiente, Lūcia in nāve sōla stābat, mare spectāns. “quid Pūblius dīcet?”'},
+      ]},
+    { html:`<p class="latin">
+        tandem, ${pt('Ītaliā vīsā')}, nautae clāmāvērunt. ${pt('nāve in portū relictā')}, Lūcia et Claudia ad vīllam Prīscī ambulāvērunt.
+        ${pt('sōle occidente*')}, ad iānuam pervēnērunt. ${pt('iānuā apertā')}, Grumiō ipse eās salūtāvit.
+        ${sp('“Lūcia!”')} clāmāvit. ${sp('“quam magna es!”')}
+      </p>`,
+      glosses:[['occidente*','setting (occidō — of the sun)'],['ipse','himself']],
+      comp:[
+        {k:'comp', q:'When did the sailors shout?', min:8,
+         model:'When Italy had been sighted.', lat:'tandem, Ītaliā vīsā, nautae clāmāvērunt'},
+        {k:'comp', q:'What did Lucia and Claudia do once the ship had been left in harbour?', min:10,
+         model:'They walked to Priscus’s house.', lat:'nāve in portū relictā, Lūcia et Claudia ad vīllam Prīscī ambulāvērunt'},
+        {k:'comp', q:'What time of day was it when they reached the door?', min:8,
+         model:'Sunset — the sun was setting.', lat:'sōle occidente, ad iānuam pervēnērunt'},
+        {k:'comp', q:'Who greets them, and what does he say to Lucia?', min:12,
+         model:'Grumio himself. He calls her name and says how big she has grown.', lat:'Grumiō ipse eās salūtāvit. “Lūcia!” … “quam magna es!”'},
+      ]},
+  ],
+  lf:[
+    {k:'spot', q:'Click the participle in the ablative absolute.', words:['Claudiā','dormiente','Lūcia','in','nāve','sōla','stābat'], target:1,
+     note:'dormiente — PAP, ablative singular (-nte), agreeing with Claudiā. Claudia sleeping is the background; Lucia is the subject.',
+     hint:'Look for the -nte ending.'},
+    {k:'label', q:'<em><b>nāve mox discessūrā</b>, Claudia et Lūcia ad portum festīnāvērunt.</em> — what kind of participle?', word:'discessūrā',
+     opts:['PAP — while the ship was leaving','PPP — when the ship had left','FAP — as the ship was about to leave'], correct:2,
+     note:'-ūr- = future active. The ship has not left yet — that is why they hurry.',
+     hint:'Find the -ūr- block.'},
+    {k:'mc', q:'<em>Lūcia in nāve sōla stābat, mare <b>spectāns</b>.</em> — is <em>spectāns</em> part of an ablative absolute?',
+     opts:['No — spectāns is nominative and belongs to Lūcia, the subject.','Yes — it is a present participle, so it must be absolute.','Yes — mare is ablative.'],
+     correct:0, ok:'Right. An absolute needs the participle in the ablative. spectāns is an ordinary participle (Episode I) describing the subject.',
+     err:'Check the case of spectāns. An ablative PAP would be spectante.'},
+    {k:'fill', q:'Complete from the text: <em>tandem, Ītaliā ________, nautae clāmāvērunt.</em>',
+     answer:'vīsā', hint:'PPP of videō, ablative feminine to match Ītaliā.',
+     note:'vīsā — Italy having been seen: when they sighted Italy.'},
+    {k:'write', q:'Paragraph 2 is almost all ablative absolutes. Pick two and turn each into an English “when…” clause. What does the chain do to the journey?',
+     min:35, look:['Ītaliā vīsā → when Italy had been sighted','nāve relictā / sōle occidente / iānuā apertā → when the ship was left / as the sun set / when the door opened','the journey is folded into a few quick steps'],
+     model:'Ītaliā vīsā — when Italy had been sighted; iānuā apertā — when the door had been opened. Each absolute folds a whole stage of the trip (sighting land, leaving the ship, sunset, the door) into two words, so the journey rushes past and the scene stops only when Grumio speaks.'},
+  ]
+},
+{
+  title:'Pars II — Iūlia',
+  paras:[
+    { html:`<p class="latin">
+        ${pt('hospitibus* salūtātīs')}, Prīscus eās in ātrium dūxit. ibi puella sedēbat.
+        ${pt('puellā surgente*')}, Lūcia eam diū spectāvit. ${sp('“Iūlia?”')} inquit.
+        ${sp('“Lūcia!”')} clāmāvit puella. ${pt('duābus puellīs rīdentibus')}, Claudia quoque rīsit.
+      </p>`,
+      glosses:[['hospitibus*','guests (hospes, hospitis)'],['surgente*','getting up (surgō)']],
+      comp:[
+        {k:'comp', q:'What did Priscus do once the guests had been greeted?', min:10,
+         model:'He led them into the atrium.', lat:'hospitibus salūtātīs, Prīscus eās in ātrium dūxit'},
+        {k:'comp', q:'Who was in the atrium?', min:6,
+         model:'A girl, sitting.', lat:'ibi puella sedēbat'},
+        {k:'comp', q:'What did Lucia do as the girl stood up?', min:10,
+         model:'She looked at her for a long time, then said “Julia?”', lat:'puellā surgente, Lūcia eam diū spectāvit. “Iūlia?” inquit'},
+        {k:'comp', q:'How do you know the girls recognise each other, and how does Claudia react?', min:15,
+         model:'Julia shouts Lucia’s name, and both girls laugh. Claudia laughs too.', lat:'“Lūcia!” clāmāvit puella. duābus puellīs rīdentibus, Claudia quoque rīsit'},
+      ]},
+    { html:`<p class="latin">
+        Iūlia rem tōtam nārrāvit. ${pt('monte ārdente')}, ex urbe fūgerat. ${pt('patre āmissō')}, sōla erat.
+        ${sp('“Pūblius mē invēnit,”')} inquit. ${sp('“Pūblius mē servāvit. nunc mē cūrat.”')}
+        Lūcia, ${pt('hīs verbīs audītīs')}, nihil dīxit. Iūliam enim memoriā tenēbat — sed nōn bene.
+      </p>`,
+      glosses:[['rem tōtam','the whole story']],
+      comp:[
+        {k:'comp', q:'When did Julia escape from the city?', min:8,
+         model:'While the mountain was burning.', lat:'monte ārdente, ex urbe fūgerat'},
+        {k:'comp', q:'Why was she alone?', min:8,
+         model:'Because she had lost her father.', lat:'patre āmissō, sōla erat'},
+        {k:'comp', q:'What three things does Julia say Publius did or does for her?', min:15,
+         model:'He found her, he saved her, and now he looks after her.', lat:'“Pūblius mē invēnit … mē servāvit. nunc mē cūrat.”'},
+        {k:'comp', q:'How does Lucia react to Julia’s story, and why might she be uneasy?', min:15,
+         model:'She says nothing. She remembers Julia, but not clearly.', lat:'Lūcia, hīs verbīs audītīs, nihil dīxit. Iūliam enim memoriā tenēbat — sed nōn bene'},
+      ]},
+  ],
+  lf:[
+    {k:'label', q:'<em><b>patre āmissō</b>, sōla erat.</em> — what kind of participle?', word:'āmissō',
+     opts:['PAP — while losing her father','PPP — her father having been lost','FAP — about to lose her father'], correct:1,
+     note:'āmissus, ablative -ō. The loss happened before — that is why she is alone now.',
+     hint:'āmittō, āmittere, āmīsī, āmissus — which principal part is it built on?'},
+    {k:'spot', q:'Click the noun in the ablative absolute.', words:['puellā','surgente','Lūcia','eam','diū','spectāvit'], target:0,
+     note:'puellā — the ablative noun. surgente is the participle agreeing with it: the girl getting up.',
+     hint:'Two words go together as a pair. Which one is the noun?'},
+    {k:'mc', q:'<em>duābus puellīs rīdentibus, Claudia quoque rīsit.</em> — best translation?',
+     opts:['While the two girls were laughing, Claudia laughed too.','Claudia laughed at the two laughing girls.','When the two girls had laughed, Claudia laughed.'],
+     correct:0, ok:'Yes. rīdentibus is PAP: the laughing is still going on when Claudia joins in.',
+     err:'rīdentibus is present (-ntibus), so the laughing is happening at the same time.'},
+    {k:'fill', q:'Complete from the text: <em>monte ________, ex urbe fūgerat.</em>',
+     answer:'ārdente', hint:'PAP of ārdeō, ablative, to match monte.',
+     note:'ārdente — while the mountain was burning. Same verb as cum mōns ārsisset in Episode II.'},
+    {k:'write', q:'Julia says <em>Pūblius mē servāvit</em>. Compare Episode II: who told Lucia about Publius there, and who tells her now? Has anyone in the story actually seen Publius in Pompeii?',
+     min:35, look:['Episode II: Metella, who heard it from Grumio','now: Julia','nobody but Lucia remembers the Pompeian Publius'],
+     model:'In Episode II the news came from Metella, who heard it from Grumio, who met the man in Italy. Now Julia vouches for him. But Grumio only met him here, and Julia is speaking for herself. Lucia is the only one in this house who remembers Publius from Pompeii.'},
+  ]
+},
+{
+  title:'Pars III — Manus',
+  paras:[
+    { html:`<p class="latin">
+        ${pt('cēnā parātā')}, omnēs in triclīniō convēnērunt. ${pt('Prīscō fābulam nārrante')}, vir in triclīnium intrāvit.
+        ${sp('“ecce Pūblius!”')} clāmāvit Prīscus. ${pt('Pūbliō intrante')}, Lūcia surrēxit*.
+        vir eam spectāvit et benignē* rīsit. ${sp('“salvē, Lūcia,”')} inquit. ${sp('“Iūlia mihi omnia dē tē nārrāvit.”')}
+      </p>`,
+      glosses:[['surrēxit*','stood up (surgō)'],['benignē*','kindly']],
+      comp:[
+        {k:'comp', q:'When did everyone gather in the dining room?', min:8,
+         model:'When dinner was ready.', lat:'cēnā parātā, omnēs in triclīniō convēnērunt'},
+        {k:'comp', q:'What was Priscus doing when the man came in?', min:8,
+         model:'Telling a story.', lat:'Prīscō fābulam nārrante, vir in triclīnium intrāvit'},
+        {k:'comp', q:'What does Lucia do as Publius enters?', min:6,
+         model:'She stands up.', lat:'Pūbliō intrante, Lūcia surrēxit'},
+        {k:'comp', q:'How does the man treat Lucia, and how does he already know about her?', min:15,
+         model:'He smiles kindly and greets her by name. Julia has told him all about her.', lat:'benignē rīsit. “salvē, Lūcia … Iūlia mihi omnia dē tē nārrāvit.”'},
+      ]},
+    { html:`<p class="latin">
+        ${pt('servō vīnum ferente')}, Pūblius pōculum cēpit. ${pt('Pūbliō bibitūrō')}, Lūcia manum eius spectāvit.
+        manus nōn tremēbat. pōculum nōn cecidit. ${pt('pōculō exhaustō*')}, Pūblius rīsit et plūs vīnī poposcit*.
+        Lūcia, ${pt('cēnā cōnsūmptā')}, nihil dīxit. sed sciēbat*: hic vir nōn erat Pūblius.
+      </p>`,
+      glosses:[['exhaustō*','drained, emptied (exhauriō)'],['poposcit*','asked for (poscō)'],['sciēbat*','knew (sciō)'],['plūs vīnī','more wine']],
+      comp:[
+        {k:'comp', q:'What was the slave doing when Publius took a cup?', min:8,
+         model:'Bringing wine.', lat:'servō vīnum ferente, Pūblius pōculum cēpit'},
+        {k:'comp', q:'What did Lucia watch, and at what moment?', min:12,
+         model:'His hand — just as he was about to drink.', lat:'Pūbliō bibitūrō, Lūcia manum eius spectāvit'},
+        {k:'comp', q:'What two things did NOT happen?', min:10,
+         model:'His hand did not shake, and the cup did not fall.', lat:'manus nōn tremēbat. pōculum nōn cecidit'},
+        {k:'comp', q:'What did Publius do after emptying the cup, and what did Lucia know by the end of dinner?', min:15,
+         model:'He laughed and asked for more wine. Lucia knew this man was not Publius.',
+         lat:'pōculō exhaustō, Pūblius rīsit et plūs vīnī poposcit … sciēbat: hic vir nōn erat Pūblius'},
+      ]},
+  ],
+  lf:[
+    {k:'label', q:'<em><b>Pūbliō bibitūrō</b>, Lūcia manum eius spectāvit.</em> — what kind of participle?', word:'bibitūrō',
+     opts:['PAP — while Publius was drinking','PPP — Publius having been drunk','FAP — as Publius was about to drink'], correct:2,
+     note:'-ūr- = FAP. She watches the hand in the moment before the cup reaches his mouth — the moment it would shake.',
+     hint:'-ūr- again.'},
+    {k:'spot', q:'Click the participle that shows the cup was already empty.', words:['pōculō','exhaustō','Pūblius','rīsit','et','plūs','vīnī','poposcit'], target:1,
+     note:'exhaustō — PPP, ablative: the cup having been drained. Done before he laughs.',
+     hint:'It agrees with pōculō.'},
+    {k:'mc', q:'Why <em>Prīscō nārrante</em> and not <em>Prīscō nārrātō</em>?',
+     opts:['nārrante is PAP: Priscus is in the middle of his story when the man walks in. nārrātō would mean Priscus had been told — nonsense.','They mean the same thing.','nārrātō would be the future.'],
+     correct:0, ok:'Exactly. The participle sets the timing — and the voice. PAP = Priscus doing the telling, right then.',
+     err:'Think about who is doing what. A PPP is passive: something done to the noun.'},
+    {k:'fill', q:'Complete from the text: <em>cēnā ________, omnēs in triclīniō convēnērunt.</em>',
+     answer:'parātā', hint:'PPP of parō, ablative feminine.',
+     note:'parātā — dinner having been prepared: when dinner was ready.'},
+    {k:'write', q:'Lucia proves nothing at dinner, but she is certain. Use two ablative absolutes from Part III to explain what she saw.',
+     min:35, look:['Pūbliō bibitūrō — she watched at the moment before he drank','pōculō exhaustō — he drained the cup without spilling'],
+     model:'Pūbliō bibitūrō: she watched his hand at the exact moment it should have shaken. Instead the cup reached his mouth, and pōculō exhaustō, he drained it and asked for more. The real Publius could not hold a cup at all. This man holds one perfectly.'},
+  ],
+  memoria:{
+    prev:`Episode II: <em>cum vir pōculum tenēret, manus eius tremēbat. cum pōculum cecidisset, puella rīsit.</em>`,
+    lat:`${pt('manū frāctā')}, Pūblius pōculum bene tenēre nōn poterat.<br>
+      ${pt('pōculō cadente')}, puella rīsit.<br>
+      ${pt('rīsū* audītō')}, Pūblius quoque rīsit — et puellam ${sp('“fīliam meam”')} vocāvit.<br>
+      ${pt('Pūbliō abeunte')}, iānua clausa est.`,
+    eng:'His hand broken, Publius could not hold a cup well. As the cup was falling, a girl laughed. When he heard the laugh, Publius laughed too — and called the girl “my daughter.” As Publius was leaving, the door was shut.',
+    glosses:[['rīsū*','laugh, laughter (rīsus, 4th declension)'],['abeunte','leaving (abeō — PAP, ablative)']],
+    qs:[
+      {k:'label', q:'<em><b>manū frāctā</b></em> — what kind of participle?', word:'frāctā',
+       opts:['PAP — while his hand was breaking','PPP — his hand having been broken','FAP — his hand about to break'], correct:1,
+       note:'frāctus → frāctā. The same word as manus frācta in Episode I — now in the ablative, explaining why he could not hold the cup.',
+       hint:'You met this participle in the very first Memoria.'},
+      {k:'mc', q:'In Episode II, Lucia remembered that the man did <em>not</em> laugh. Here he does. What changed?',
+       opts:['The memory has more in it now: when he heard the girl laugh, he laughed too — and called her his daughter.','Lucia is remembering a different dinner.','The grammar forced the story to change.'],
+       correct:0, ok:'Yes. Memories come back in layers. The new layer is the most important line in the series so far: the girl was Publius’s daughter.',
+       err:'Read the third line again. What does Publius call the girl?'},
+      {k:'write', q:'Who could the laughing girl be? Use something from Part II to support your guess.',
+       min:30, look:['a girl from Lucia’s street in Pompeii, about her age','Julia lost her father (patre āmissō)','Publius called the girl “my daughter”'],
+       model:'Julia. She was from Lucia’s street, she is Lucia’s age, and patre āmissō — she lost her father. In the memory, the real Publius calls the laughing girl “my daughter.” If Julia is that girl, then the man looking after her cannot be her father.'},
+    ]
+  }
+},
+];
+
+const DRILL = {
+  cats:{
+    kind:{label:'PAP, PPP or FAP?', color:'#1a6a9c', fixed:true},
+    abs:{label:'Absolute — or not?', color:'#7a4a00', fixed:true},
+    tr:{label:'Best translation', color:'#1a7a40'},
+  },
+  ref:`<table class="vt">
+    <tr><th>Participle</th><th>Ablative endings</th><th>Timing</th><th>Smooth English</th></tr>
+    <tr><td><b>PPP</b></td><td>-ō, -ā / -īs</td><td>before the main verb</td><td>when / after X had been …-ed</td></tr>
+    <tr><td><b>PAP</b></td><td>-nte / -ntibus</td><td>at the same time</td><td>while / as X was …-ing</td></tr>
+    <tr><td><b>FAP</b></td><td>-ūrō, -ūrā / -ūrīs</td><td>after the main verb</td><td>as X was about to …</td></tr></table>
+    <p style="font-size:.84rem;margin:6px 0 0"><b>Absolute checklist:</b> ablative noun + ablative participle agreeing with it + no preposition + not the subject or object.
+    A nominative participle (<em>spectāns</em>) belongs to the subject. An ablative with no participle (<em>in portū, magnā vōce</em>) is an ordinary ablative.</p>`,
+  items:[
+    {cat:'kind', s:`${tg('iānuā apertā')}, Grumiō eās salūtāvit.`, q:'What kind of participle?', opts:['PAP','PPP','FAP'], co:1, note:'apertā from apertus: the door having been opened. Done first.'},
+    {cat:'kind', s:`${tg('ventō flante')}, nāvis celeriter contendēbat.`, q:'What kind of participle?', opts:['PAP','PPP','FAP'], co:0, note:'-nte: the wind blowing, at the same time as the ship sails.'},
+    {cat:'kind', s:`${tg('nāve discessūrā')}, Lūcia ad portum festīnāvit.`, q:'What kind of participle?', opts:['PAP','PPP','FAP'], co:2, note:'-ūr-: the ship about to leave. It has not left yet.'},
+    {cat:'kind', s:`${tg('cēnā parātā')}, omnēs convēnērunt.`, q:'What kind of participle?', opts:['PAP','PPP','FAP'], co:1, note:'parātā: dinner having been prepared.'},
+    {cat:'kind', s:`${tg('Claudiā dormiente')}, Lūcia sōla stābat.`, q:'What kind of participle?', opts:['PAP','PPP','FAP'], co:0, note:'-nte: Claudia sleeping, at the same time.'},
+    {cat:'kind', s:`${tg('Pūbliō bibitūrō')}, Lūcia manum spectāvit.`, q:'What kind of participle?', opts:['PAP','PPP','FAP'], co:2, note:'-ūr-: Publius about to drink.'},
+    {cat:'kind', s:`${tg('patre āmissō')}, Iūlia sōla erat.`, q:'What kind of participle?', opts:['PAP','PPP','FAP'], co:1, note:'āmissō: her father having been lost.'},
+    {cat:'kind', s:`${tg('duābus puellīs rīdentibus')}, Claudia rīsit.`, q:'What kind of participle?', opts:['PAP','PPP','FAP'], co:0, note:'-ntibus: plural PAP. The girls are laughing as Claudia joins in.'},
+    {cat:'kind', s:`${tg('Ītaliā vīsā')}, nautae clāmāvērunt.`, q:'What kind of participle?', opts:['PAP','PPP','FAP'], co:1, note:'vīsā from vīsus: Italy having been seen.'},
+    {cat:'kind', s:`${tg('hospitibus salūtātīs')}, Prīscus eās dūxit.`, q:'What kind of participle?', opts:['PAP','PPP','FAP'], co:1, note:'-ātīs: plural PPP. The guests having been greeted.'},
+
+    {cat:'abs', s:`${tg('sōle occidente')}, ad iānuam pervēnērunt.`, q:'Is the highlighted phrase an ablative absolute?', opts:['ablative absolute','not an ablative absolute'], co:0, note:'Ablative noun + ablative PAP, no preposition, not the subject: absolute. As the sun was setting.'},
+    {cat:'abs', s:`Lūcia, ${tg('mare spectāns')}, stābat.`, q:'Is the highlighted phrase an ablative absolute?', opts:['ablative absolute','not an ablative absolute'], co:1, note:'spectāns is nominative, agreeing with Lūcia. An ordinary participle phrase.'},
+    {cat:'abs', s:`Lūcia ${tg('in nāve')} sōla stābat.`, q:'Is the highlighted phrase an ablative absolute?', opts:['ablative absolute','not an ablative absolute'], co:1, note:'A preposition + ablative, and no participle. Just “on the ship”.'},
+    {cat:'abs', s:`${tg('pōculō exhaustō')}, Pūblius rīsit.`, q:'Is the highlighted phrase an ablative absolute?', opts:['ablative absolute','not an ablative absolute'], co:0, note:'Ablative noun + ablative PPP, loose from the sentence. When the cup had been drained.'},
+    {cat:'abs', s:`Grumiō ${tg('magnā vōce')} clāmāvit.`, q:'Is the highlighted phrase an ablative absolute?', opts:['ablative absolute','not an ablative absolute'], co:1, note:'magnā is an adjective, not a participle. Ablative of manner: in a loud voice.'},
+    {cat:'abs', s:`${tg('Pūbliō intrante')}, Lūcia surrēxit.`, q:'Is the highlighted phrase an ablative absolute?', opts:['ablative absolute','not an ablative absolute'], co:0, note:'Ablative noun + ablative PAP. As Publius was coming in.'},
+    {cat:'abs', s:`Claudia ${tg('cum Lūciā')} ambulābat.`, q:'Is the highlighted phrase an ablative absolute?', opts:['ablative absolute','not an ablative absolute'], co:1, note:'cum + ablative = with Lucia. A preposition, and no participle.'},
+    {cat:'abs', s:`Lūcia urnam ${tg('frāctam')} vīdit.`, q:'Is the highlighted word part of an ablative absolute?', opts:['ablative absolute','not an ablative absolute'], co:1, note:'frāctam is accusative, agreeing with urnam, the object. An ordinary PPP.'},
+    {cat:'abs', s:`${tg('nāve relictā')}, ad vīllam ambulāvērunt.`, q:'Is the highlighted phrase an ablative absolute?', opts:['ablative absolute','not an ablative absolute'], co:0, note:'Ablative noun + ablative PPP. When the ship had been left behind.'},
+
+    {cat:'tr', s:`nāve parātā, Lūcia discessit.`, q:'Best translation?', opts:['When the ship was ready, Lucia left.','Lucia left on the prepared ship.','Lucia prepared the ship and left.'], co:0, note:'PPP absolute → “when X had been done” → when the ship was ready.'},
+    {cat:'tr', s:`ventō flante, nāvis contendēbat.`, q:'Best translation?', opts:['When the wind had blown, the ship hurried.','With the wind blowing, the ship was speeding along.','The ship blew the wind.'], co:1, note:'PAP absolute → at the same time.'},
+    {cat:'tr', s:`Pūbliō bibitūrō, Lūcia manum spectāvit.`, q:'Best translation?', opts:['After Publius had drunk, Lucia watched his hand.','Lucia watched Publius drinking.','As Publius was about to drink, Lucia watched his hand.'], co:2, note:'FAP absolute → about to.'},
+    {cat:'tr', s:`patre āmissō, Iūlia sōla erat.`, q:'Best translation?', opts:['Since she had lost her father, Julia was alone.','Julia’s father lost her, and she was alone.','Julia was alone with her father.'], co:0, note:'A PPP absolute can give a reason: since her father had been lost.'},
+    {cat:'tr', s:`Claudiā dormiente, Lūcia stābat.`, q:'Best translation?', opts:['When Claudia had slept, Lucia stood.','While Claudia was sleeping, Lucia stood.','Lucia stood by the sleeping Claudia.'], co:1, note:'PAP absolute → while.'},
+    {cat:'tr', s:`iānuā apertā, Grumiō eās salūtāvit.`, q:'Best translation?', opts:['Grumio greeted them at the open door.','Grumio opened the door and greeted them.','When the door had been opened, Grumio greeted them.'], co:2, note:'Literal first: with the door having been opened. Notice the Latin does not say who opened it.'},
+    {cat:'tr', s:`cēnā cōnsūmptā, Lūcia nihil dīxit.`, q:'Best translation?', opts:['When dinner was over, Lucia said nothing.','Lucia ate dinner and said nothing.','While dinner was being eaten, Lucia said nothing.'], co:0, note:'cōnsūmptā is PPP: the dinner had been eaten — it was over.'},
+    {cat:'tr', s:`monte ārdente, Iūlia fūgerat.`, q:'Best translation?', opts:['After the mountain had burned, Julia fled.','While the mountain was burning, Julia had escaped.','Julia had escaped from the burning mountain.'], co:1, note:'PAP: the burning and the escape at the same time. fūgerat is pluperfect: had escaped.'},
+  ]
+};
+
+
+const EPI = SERIES.findIndex(e=>e.r===META.roman);
+const NEXT = SERIES[EPI+1], PREV = SERIES[EPI-1];
+$('series').innerHTML = `<span class="lbl">Episode</span>` + SERIES.map(e=>
+  `<a href="${e.file}" class="${e.r===META.roman?'cur':''}" title="${e.r} · ${e.t} — ${e.g}">${e.r}</a>`).join('');
+
+function vocabBar(txt){
+  const clean=(txt||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+  const rows = VB.filter(([l,d,n,st]) => st.split('|').some(x => clean.includes(x)));
+  const use = rows.length ? rows : VB;
+  return `<div class="vocab-bar"><h4>📌 On this page</h4>
+    ${use.map(([l,d,n])=>`<div class="vb-row"><span class="vb-lat">${l}</span>${n?`<span class="vt-n">${META.vtag}</span>`:''}<br><span class="vb-def">${d}</span></div>`).join('')}
+    <div class="vb-note">Only words on this page are listed. <span class="vt-n" style="vertical-align:baseline">${META.vtag}</span> = ${META.vtagNote}. <b>*</b> = not on your Stages 1–22 lists; glossed under the paragraph.</div></div>`;
+}
+
+/* ═══ state ═══ */
+const S = { sec:0, ans:{}, done:{}, fb:{}, pick:{}, right:0, asked:0, refl:0, reflTotal:0,
+            pr:{score:0,total:0,cats:new Set(Object.keys(DRILL.cats))} };
+const SELF = k => k==='write' || k==='comp';
+const eachQ = fn => SECTIONS.forEach((s,si)=>{
+  s.paras.forEach((p,pi)=>p.comp.forEach((q,qi)=>fn(q,si,pi,qi)));
+  (s.lf||[]).forEach((q,qi)=>fn(q,si,'lf',qi));
+  if(s.memoria) s.memoria.qs.forEach((q,qi)=>fn(q,si,'m',qi));
+});
+let autoTotal=0;
+eachQ(q=>{ if(SELF(q.k)) S.reflTotal++; else autoTotal++; });
+
+let MODE='home';
+function setMode(m){
+  MODE=m;
+  $('tb-home').classList.toggle('on',m==='home');
+  $('tb-story').classList.toggle('on',m==='story');
+  $('tb-prac').classList.toggle('on',m==='practice');
+  updateBar();
+}
+function updateBar(){
+  if(MODE==='practice'){
+    const p=S.pr;
+    $('score').textContent = p.total?`🎯 Practice: ${p.score}/${p.total} (${Math.round(100*p.score/p.total)}%)`:'🎯 Practice';
+    $('prog').style.width = '0%';
+    return;
+  }
+  $('score').textContent = `✓ ${S.right}/${autoTotal} checked   ·   ✎ ${S.refl}/${S.reflTotal} written`;
+  $('prog').style.width = Math.round(((S.right + S.refl)/(autoTotal+S.reflTotal))*100)+'%';
+}
+
+/* ═══ question rendering ═══ */
+function qid(si,pi,qi){ return `q_${si}_${pi}_${qi}`; }
+function optHTML(q,id,st){
+  const pk=S.pick[id];
+  return q.opts.map((o,i)=>{
+    let c='opt';
+    if(st!==undefined&&pk!==undefined){ if(i===pk) c+=(pk===q.correct?' ok':' no'); else if(i===q.correct&&pk!==q.correct) c+=' ok'; }
+    return `<button class="${c}" id="${id}-o${i}" onclick="checkPick('${id}',${i})" ${st?'disabled':''}>${o}</button>`;
+  }).join('');
+}
+function renderQ(q, id, n){
+  const st = S.done[id];
+  let body = '';
+  if(q.k==='fill'){
+    body = `<div class="q-row">
+      <input class="ans" id="${id}-in" placeholder="Scrībe hīc…" value="${S.ans[id]||''}" ${st?'disabled':''}
+        onkeydown="if(event.key==='Enter')checkFill('${id}')">
+      <button class="btn" id="${id}-b" onclick="checkFill('${id}')" ${st?'disabled':''}>Check</button>
+      ${q.hint?`<button class="btn ghost" onclick="showHint('${id}')">Hint</button>`:''}
+    </div>`;
+  } else if(q.k==='spot'){
+    const pk = S.pick[id];
+    body = `<div class="q-row">${q.words.map((w,i)=>{
+      let c='chip'; if(st!==undefined&&pk!==undefined){ if(i===pk) c+= (pk===q.target?' ok':' no'); else if(i===q.target&&pk!==q.target) c+=' ok'; }
+      return `<button class="${c}" id="${id}-w${i}" onclick="checkSpot('${id}',${i})" ${st?'disabled':''}>${w}</button>`;}).join('')}</div>
+      ${q.hint?`<div class="q-row" style="margin-top:8px"><button class="btn ghost" onclick="showHint('${id}')">Hint</button></div>`:''}`;
+  } else if(q.k==='label'){
+    body = optHTML(q,id,st) + (q.hint?`<button class="btn ghost" onclick="showHint('${id}')">Hint</button>`:'');
+  } else if(q.k==='mc'){
+    body = optHTML(q,id,st);
+  } else if(q.k==='comp'){
+    body = `<textarea class="ans" id="${id}-in" rows="2" placeholder="Answer in English…"
+        oninput="gateWrite('${id}',${q.min})" ${st?'disabled':''}>${S.ans[id]||''}</textarea>
+      <div class="q-row" style="margin-top:8px">
+        <button class="btn" id="${id}-b" onclick="revealComp('${id}')" ${st||(S.ans[id]||'').trim().length<q.min?'disabled':''}>Check my answer</button>
+        <span style="font-size:.72rem;color:#9a7b55" id="${id}-cnt"></span>
+      </div>`;
+  } else if(q.k==='write'){
+    body = `<textarea class="ans" id="${id}-in" rows="3" placeholder="Write your answer, then check it…"
+        oninput="gateWrite('${id}',${q.min})" ${st?'disabled':''}>${S.ans[id]||''}</textarea>
+      <div class="q-row" style="margin-top:8px">
+        <button class="btn" id="${id}-b" onclick="revealModel('${id}')" ${st||(S.ans[id]||'').trim().length<q.min?'disabled':''}>Compare with a model answer</button>
+        <span style="font-size:.72rem;color:#9a7b55" id="${id}-cnt"></span>
+      </div>`;
+  }
+  return `<div class="q ${st==='ok'?'done':st==='no'?'miss':''}" id="${id}">
+    <div class="q-num">${n}</div>
+    <div class="q-text">${q.q}</div>
+    ${body}
+    ${q.hint?`<div class="hintline" id="${id}-h">💡 ${q.hint}</div>`:''}
+    <div class="fb${S.fb[id]?' show '+S.fb[id].cls:''}" id="${id}-f">${S.fb[id]?S.fb[id].html:''}</div>
+  </div>`;
+}
+function findQ(id){
+  const [,si,pi,qi] = id.split('_');
+  const s = SECTIONS[+si];
+  if(pi === 'm')  return s.memoria.qs[+qi];
+  if(pi === 'lf') return s.lf[+qi];
+  return s.paras[+pi].comp[+qi];
+}
+function mark(id, ok, html, cls){
+  const box=$(id), fb=$(id+'-f');
+  const k = cls||(ok?'good':'bad');
+  box.classList.add(ok?'done':'miss');
+  fb.className='fb show '+k;
+  fb.innerHTML=html;
+  S.done[id]= ok?'ok':'no';
+  S.fb[id]={html:html, cls:k};
+  updateBar();
+}
+function checkFill(id){
+  const q=findQ(id), el=$(id+'-in'); if(!el||S.done[id]) return;
+  const v=el.value; if(!v.trim()) return;
+  S.ans[id]=v;
+  const ok = norm(v)===norm(q.answer) || (q.alts||[]).some(a=>norm(v)===norm(a));
+  el.disabled=true; $(id+'-b').disabled=true;
+  S.asked++; if(ok) S.right++;
+  mark(id, ok, ok ? `<b>Optimē!</b> ${q.note}`
+    : `Not the word. The text has <b><em>${q.answer}</em></b>. ${q.note}`);
+}
+function checkSpot(id, i){
+  const q=findQ(id); if(S.done[id]) return;
+  const ok = i===q.target;
+  S.pick[id]=i;
+  q.words.forEach((w,j)=>{ const b=$(`${id}-w${j}`); if(b) b.disabled=true; });
+  $(`${id}-w${i}`).classList.add(ok?'ok':'no');
+  if(!ok) $(`${id}-w${q.target}`).classList.add('ok');
+  S.asked++; if(ok) S.right++;
+  mark(id, ok, (ok?'<b>Optimē!</b> ':'<b>The word is marked green.</b> ')+q.note);
+}
+function checkPick(id, i){
+  const q=findQ(id); if(S.done[id]) return;
+  const ok = i===q.correct;
+  S.pick[id]=i;
+  q.opts.forEach((o,j)=>{ const b=$(`${id}-o${j}`); if(b) b.disabled=true; });
+  $(`${id}-o${i}`).classList.add(ok?'ok':'no');
+  if(!ok) $(`${id}-o${q.correct}`).classList.add('ok');
+  S.asked++; if(ok) S.right++;
+  mark(id, ok, ok ? `<b>Optimē!</b> ${q.ok||q.note}` : `${q.err||''} ${q.note||''}`);
+}
+function gateWrite(id, min){
+  const el=$(id+'-in'), b=$(id+'-b'), c=$(id+'-cnt');
+  S.ans[id]=el.value;
+  const n=el.value.trim().length;
+  b.disabled = n < min;
+  c.textContent = n<min ? `${n} / ${min} characters — write your own answer first` : 'ready';
+}
+function revealModel(id){
+  const q=findQ(id); if(S.done[id]) return;
+  $(id+'-in').disabled=true; $(id+'-b').disabled=true;
+  S.refl++;
+  const list=(q.look||[]).map((l,i)=>`<li><input type="checkbox" id="${id}-c${i}"> ${l}</li>`).join('');
+  mark(id, true, `<span class="mlabel">A model answer — yours does not have to match the words</span>${q.model}
+    ${list?`<div style="margin-top:9px;font-size:.78rem;font-weight:700">Tick what your answer already had:</div><ul class="checklist">${list}</ul>`:''}`, 'model');
+}
+function revealComp(id){
+  const q=findQ(id); if(S.done[id]) return;
+  $(id+'-in').disabled=true; $(id+'-b').disabled=true;
+  S.refl++;
+  mark(id, true, `<span class="mlabel">The answer</span>${q.model}
+    <div class="ev">${q.lat}</div>
+    <div style="margin-top:7px;font-size:.78rem">Did yours say the same thing? Different words are fine.</div>`, 'model');
+}
+function showHint(id){ $(id+'-h').classList.add('show'); }
+
+/* ═══ story navigation ═══ */
+function secDone(j){
+  const s=SECTIONS[j]; let all=true;
+  s.paras.forEach((p,pi)=>p.comp.forEach((q,qi)=>{ if(!S.done[qid(j,pi,qi)]) all=false; }));
+  (s.lf||[]).forEach((q,qi)=>{ if(!S.done[qid(j,'lf',qi)]) all=false; });
+  if(s.memoria) s.memoria.qs.forEach((q,qi)=>{ if(!S.done[qid(j,'m',qi)]) all=false; });
+  return all;
+}
+function secNav(cur){
+  return `<div class="secnav">
+    <button onclick="renderHome()" title="Home">⌂</button>
+    <button class="${cur==='intro'?'cur':''}" onclick="renderIntro(0)" title="The grammar, explained">Intro</button>
+    ${SECTIONS.map((x,j)=>`<button class="${j===cur?'cur':''}${secDone(j)?' ok':''}" onclick="renderSection(${j})" title="${x.title}">${j+1}</button>`).join('')}
+    <button class="${cur==='end'?'cur':''}" onclick="renderEnd()" title="Results">Fīnis</button>
+    <span class="sep">|</span>
+    <button onclick="renderPractice()" title="Practice only">🎯</button>
+  </div>`;
+}
+function partName(t){ const i=t.indexOf('—'); return i>=0? t.slice(i+1).trim() : t; }
+
+function renderIntro(i){
+  setMode('story');
+  const s=INTRO[i];
+  const last = i===INTRO.length-1;
+  pg().innerHTML = `
+  <div style="max-width:780px;margin:0 auto">
+    <div class="intro-dots">${INTRO.map((_,j)=>`<span class="${j===i?'on':''}"></span>`).join('')}</div>
+    <div class="card">
+      <div class="scene-label">🟨 ${s.title}</div>
+      <div class="how">${s.html}</div>
+    </div>
+    <div class="navbar">
+      ${secNav('intro')}
+      <div>
+        ${i>0?`<button class="btn ghost" onclick="renderIntro(${i-1})">◀ Back</button> `:''}
+        ${last?`<button class="btn" onclick="renderSection(0)">Begin the story ▶</button>`
+              :`<button class="btn" onclick="renderIntro(${i+1})">Next — ${INTRO[i+1].title} ▶</button>
+                 <button class="btn ghost" onclick="renderSection(0)">Skip ahead — straight to the story ▶</button>`}
+      </div>
+    </div>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+function renderSection(i){
+  setMode('story');
+  S.sec=i;
+  const s=SECTIONS[i];
+  const allTxt = s.paras.map(p=>p.html).join(' ') + (s.memoria?s.memoria.lat:'');
+  const parts = s.paras.map((p,pi)=>`
+    ${p.html}
+    ${p.glosses && p.glosses.length ? `<div class="glosses">${p.glosses.map(([k,v])=>`<b>${k}</b> = ${v}`).join(' &nbsp;|&nbsp; ')}</div>`:''}
+    <div class="qb-h">Comprehension — paragraph ${pi+1}</div>
+    ${p.comp.map((q,qi)=>renderQ(q, qid(i,pi,qi), (pi*4)+qi+1)).join('')}
+  `).join('');
+  const lf = (s.lf&&s.lf.length) ? `<div class="qb-h lf">${META.lfLabel}</div>
+    ${s.lf.map((q,qi)=>renderQ(q, qid(i,'lf',qi), 'L'+(qi+1))).join('')}` : '';
+  const mem = s.memoria ? `
+    <div class="memoria"><h4>✦ Memoria</h4>
+      ${s.memoria.prev?`<p class="mem-prev">${s.memoria.prev}</p>`:''}
+      <p>${s.memoria.lat}</p>
+      <p class="mem-eng">${s.memoria.eng}</p>
+      ${s.memoria.glosses && s.memoria.glosses.length ? `<div class="glosses" style="margin-top:10px">${s.memoria.glosses.map(([k,v])=>`<b>${k}</b> = ${v}`).join(' &nbsp;|&nbsp; ')}</div>`:''}</div>
+    <div class="qb-h lf">Memoria — the fragments</div>
+    ${s.memoria.qs.map((q,qi)=>renderQ(q, qid(i,'m',qi), 'M'+(qi+1))).join('')}` : '';
+  pg().innerHTML = `
+  <div class="layout">
+    <div class="vocab-col">${vocabBar(allTxt)}</div>
+    <div>
+      <div class="card">
+        <div class="scene-label">📖 ${s.title}</div>
+        ${parts}
+        ${lf}
+        ${mem}
+      </div>
+      <div class="navbar">
+        ${secNav(i)}
+        <div>
+          ${i>0?`<button class="btn ghost" onclick="renderSection(${i-1})">◀ Back</button> `:`<button class="btn ghost" onclick="renderIntro(0)">◀ Intro</button> `}
+          ${i<SECTIONS.length-1?`<button class="btn" onclick="renderSection(${i+1})">Next — ${partName(SECTIONS[i+1].title)} ▶</button>`
+            :`<button class="btn" onclick="renderEnd()">Fīnis ▶</button>`}
+        </div>
+      </div>
+    </div>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+function seriesList(){
+  return `<ul class="serieslist">${SERIES.map(e=>`<li class="${e.r===META.roman?'cur':''}">
+    <span class="n">${e.r}</span><a href="${e.file}">${e.t}</a><span class="g">${e.g}</span></li>`).join('')}</ul>`;
+}
+
+function renderHome(){
+  setMode('home');
+  pg().innerHTML=`<div class="home">
+    <h2>Memoria Lūciae · ${META.roman}</h2>
+    <div class="sub">${META.title} · ${META.sub}</div>
+    ${META.previously?`<div class="home-card"><div class="scene-label">Previously</div><div class="prev">${META.previously}</div></div>`:''}
+    <div class="home-grid">
+      <div class="home-card">
+        <div class="hc-icon">📖</div>
+        <h3>Read the story</h3>
+        <div class="hc-latin">Lege fābulam</div>
+        <p>${META.blurb}</p>
+        <button class="btn" onclick="renderIntro(0)">Begin with the grammar →</button>
+        <div class="jump">Jump to:
+          <button onclick="renderSection(0)" title="Skip the grammar intro">Skip ahead — story ▶</button>
+          ${SECTIONS.map((s,j)=>`<button onclick="renderSection(${j})" title="${s.title}">Part ${j+1}</button>`).join('')}
+        </div>
+      </div>
+      <div class="home-card">
+        <div class="hc-icon">🎯</div>
+        <h3>Practice only</h3>
+        <div class="hc-latin">${META.practiceTitle}</div>
+        <p>${META.practiceBlurb} No story needed — use it before you read, after, or on its own.</p>
+        <button class="btn" onclick="renderPractice()">Start practicing →</button>
+      </div>
+    </div>
+    <div class="home-card">
+      <div class="scene-label">The series — one story, five episodes</div>
+      ${seriesList()}
+    </div>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+function renderEnd(){
+  setMode('story');
+  const pct = autoTotal? Math.round(S.right/autoTotal*100):0;
+  pg().innerHTML=`<div class="home">
+    <h2>Fīnis — ${META.roman} · ${META.title}</h2>
+    <div class="sub">${META.endSub}</div>
+    <div class="home-card">
+      <div class="how">
+        <p style="margin-top:0"><b>Checked answers:</b> ${S.right} of ${autoTotal} right (${pct}%)<br>
+        <b>Written answers:</b> ${S.refl} of ${S.reflTotal} compared with a model</p>
+        ${META.endHtml}
+      </div>
+      <div style="text-align:center;margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn" onclick="doPrint()">🖨 Print my work</button>
+        <button class="btn ghost" onclick="renderPractice()">🎯 Practice</button>
+        <button class="btn ghost" onclick="renderSection(0)">Read again</button>
+        ${NEXT?`<a class="btn" style="text-decoration:none" href="${NEXT.file}">Next episode — ${NEXT.r} · ${NEXT.t} ▶</a>`:''}
+      </div>
+    </div>
+    <div style="max-width:760px;margin:0 auto">${secNav('end')}</div>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+/* ═══ practice only ═══ */
+function renderPractice(){
+  setMode('practice');
+  const cats=DRILL.cats;
+  pg().innerHTML=`
+  <div class="pr-head"><h2>${META.practiceTitle}</h2>
+    <p>${META.practiceBlurb}</p></div>
+  <div class="pr-bar">
+    ${Object.entries(cats).map(([k,c])=>`<button class="cat-btn ${S.pr.cats.has(k)?'':'off'}" id="cat-${k}" style="color:${c.color};border-color:${c.color}" onclick="toggleCat('${k}')">${c.label}</button>`).join('')}
+    <span class="spacer" style="flex:1"></span>
+    <button class="ref-tog" onclick="toggleRef(this)">▶ Reference chart</button>
+    <button class="btn" onclick="newSet()">↺ New 5</button>
+  </div>
+  <div id="ref-body">${DRILL.ref}</div>
+  <div class="pr-wrap" id="pr-cards"></div>
+  <div class="pr-wrap" style="text-align:center;margin-top:8px">
+    <button class="btn" onclick="newSet()">↺ New 5</button>
+    <button class="btn ghost" onclick="renderHome()">⌂ Home</button>
+    <button class="btn ghost" onclick="renderSection(S.sec||0)">📖 Go to the story</button>
+  </div>`;
+  newSet();
+  window.scrollTo(0,0);
+}
+function toggleCat(k){
+  if(S.pr.cats.has(k)){ if(S.pr.cats.size===1) return; S.pr.cats.delete(k); } else S.pr.cats.add(k);
+  $('cat-'+k).classList.toggle('off', !S.pr.cats.has(k));
+  newSet();
+}
+function toggleRef(b){
+  const r=$('ref-body'); r.classList.toggle('open');
+  b.textContent=(r.classList.contains('open')?'▼':'▶')+' Reference chart';
+}
+let DRAWN=[];
+function newSet(){
+  const pool=DRILL.items.map((q,i)=>i).filter(i=>S.pr.cats.has(DRILL.items[i].cat));
+  DRAWN=shuffle(pool).slice(0,5).map(i=>{
+    const q=DRILL.items[i], idxs=q.opts.map((_,j)=>j), order=DRILL.cats[q.cat].fixed?idxs:shuffle(idxs);
+    return {q, order, ci:order.indexOf(q.co), done:false};
+  });
+  $('pr-cards').innerHTML = DRAWN.map((d,idx)=>{
+    const c=DRILL.cats[d.q.cat];
+    return `<div class="pcard">
+      <div class="pstrip" style="background:${c.color}"></div>
+      <div class="pnum"><span>Q${idx+1}</span><span class="plabel" style="color:${c.color};border:1px solid ${c.color}">${c.label}</span></div>
+      <div class="ps">${d.q.s}</div>
+      <div class="pq">${d.q.q}</div>
+      <div class="pmc">${d.order.map((oi,j)=>`<button class="opt" id="pa${idx}-${j}" onclick="prAnswer(${idx},${j})">${d.q.opts[oi]}</button>`).join('')}</div>
+      <div class="fb" id="pf${idx}"></div>
+    </div>`;}).join('');
+  updateBar();
+}
+function prAnswer(idx,j){
+  const d=DRAWN[idx]; if(d.done) return; d.done=true;
+  const ok = j===d.ci;
+  d.q.opts.forEach((_,k)=>{ const b=$(`pa${idx}-${k}`); b.disabled=true;
+    if(k===d.ci) b.classList.add('ok'); else if(k===j) b.classList.add('no'); });
+  S.pr.total++; if(ok) S.pr.score++;
+  const fb=$('pf'+idx); fb.className='fb show '+(ok?'good':'bad');
+  fb.innerHTML=(ok?'<b>Optimē!</b> ':'<b>Not quite.</b> ')+d.q.note;
+  updateBar();
+}
+
+/* ═══ print ═══ */
+function buildPrint(){
+  const strip = h => { const d=document.createElement('div'); d.innerHTML=h; return d.textContent.replace(/\s+/g,' ').trim(); };
+  let out = `<p class="pw-h">Memoria Lūciae — ${META.roman} · ${META.title}</p>
+    <p class="pw-sub">${META.printSub}<br>
+    Name: ____________________ &nbsp;·&nbsp; Checked: ${S.right}/${autoTotal} right &nbsp;·&nbsp; Written: ${S.refl}/${S.reflTotal}</p>`;
+  SECTIONS.forEach((s,si)=>{
+    out += `<p class="pw-sec">${s.title}</p>`;
+    s.paras.forEach((p,pi)=>{
+      out += `<p class="pw-para">${strip(p.html)}</p>`;
+      out += `<p class="pw-qh">Comprehension — paragraph ${pi+1}</p>`;
+      p.comp.forEach((q,qi)=> out += printQ(q, qid(si,pi,qi), (pi*4)+qi+1) );
+    });
+    if(s.lf && s.lf.length){
+      out += `<p class="pw-qh">${META.lfLabel}</p>`;
+      s.lf.forEach((q,qi)=> out += printQ(q, qid(si,'lf',qi), 'L'+(qi+1)) );
+    }
+    if(s.memoria){
+      out += `<div class="pw-mem">${strip(s.memoria.lat)}<br><span style="font-style:normal;font-size:8.5pt">${s.memoria.eng}</span></div>`;
+      s.memoria.qs.forEach((q,qi)=> out += printQ(q, qid(si,'m',qi), 'M'+(qi+1)) );
+    }
+  });
+  return out;
+}
+function printQ(q,id,n){
+  const strip = h => { const d=document.createElement('div'); d.innerHTML=h; return d.textContent.trim(); };
+  let mine='', model='';
+  if(q.k==='comp'){ mine = S.ans[id]||'(not answered)'; model = q.model+'   [ '+strip(q.lat)+' ]'; }
+  else if(q.k==='write'){ mine = S.ans[id]||'(not answered)'; model = q.model; }
+  else if(q.k==='fill'){ mine = S.ans[id]||'(not answered)'; model = q.answer+' — '+strip(q.note); }
+  else if(q.k==='spot'){ mine = S.done[id]==='ok'?'correct':S.done[id]==='no'?'incorrect':'(not answered)'; model = q.words[q.target]+' — '+strip(q.note); }
+  else { mine = S.done[id]==='ok'?'correct':S.done[id]==='no'?'incorrect':'(not answered)'; model = strip(q.opts[q.correct]); }
+  return `<div class="pw-q"><div class="pw-qt">${n?n+'. ':''}${strip(q.q)}</div>
+    <div class="pw-mine">${mine}</div>
+    <div class="pw-model">${model}</div></div>`;
+}
+function doPrint(){ $('print-body').innerHTML = buildPrint(); window.print(); }
+
+/* deep links: #practice, #intro, #part2 … */
+(function(){
+  const h=location.hash.slice(1);
+  if(h==='practice') renderPractice();
+  else if(h==='intro') renderIntro(0);
+  else if(/^part\d+$/.test(h)) renderSection(Math.min(SECTIONS.length-1, Math.max(0, +h.slice(4)-1)));
+  else renderHome();
+})();
+</script>
+</body></html>
